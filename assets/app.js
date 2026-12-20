@@ -75,7 +75,75 @@ function setLanguage(next){
   languageButton.textContent=next==="ar"?"EN":"AR";
   detectFirmware();
   renderPayloadStatus();
+  renderDiagnostics();
 }
 languageButton.addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
+
+const diagnosticPaths = [
+  "vendor/wobkot/index.html",
+  "vendor/wobkot/src/main.js",
+  "vendor/wobkot/src/misc.js",
+  "vendor/wobkot/src/worker.js",
+  "vendor/wobkot/src/userland.js",
+  "vendor/wobkot/src/kernel.js",
+  "vendor/wobkot/src/lapse.js",
+  "vendor/wobkot/src/thread.js",
+  "vendor/wobkot/src/ps4/impl.js",
+  "vendor/wobkot/src/ps4/afterglow.js",
+  "vendor/wobkot/src/ps4/payload.bin"
+];
+let diagnosticResults = {};
+const diagnosticsList = document.getElementById("diagnosticsList");
+const diagnosticsSummary = document.getElementById("diagnosticsSummary");
+async function checkStaticPath(relativePath) {
+  const url = new URL(relativePath, document.baseURI).toString();
+  try {
+    let response = await fetch(url, {method:"HEAD", cache:"no-store"});
+    if (response.status === 405 || response.status === 501) {
+      response = await fetch(url, {method:"GET", headers:{Range:"bytes=0-0"}, cache:"no-store"});
+      if (response.body) await response.body.cancel();
+    }
+    return response.ok ? "ok" : response.status === 404 ? "missing" : "error";
+  } catch (_error) {
+    return "error";
+  }
+}
+function renderDiagnostics() {
+  if (!diagnosticsList || !diagnosticsSummary) return;
+  diagnosticsList.replaceChildren();
+  const labels = translations[language];
+  for (const path of diagnosticPaths) {
+    const status = diagnosticResults[path] || "checking";
+    const item = document.createElement("li");
+    const name = document.createElement("code");
+    const state = document.createElement("span");
+    name.textContent = path;
+    state.textContent = labels[status === "ok" ? "diagnosticOk" : status === "missing" ? "diagnosticMissing" : status === "error" ? "diagnosticError" : "diagnosticChecking"];
+    state.className = "diagnostic-state diagnostic-" + status;
+    item.append(name, state);
+    diagnosticsList.append(item);
+  }
+  const sourcePaths = diagnosticPaths.filter(path => !path.endsWith("payload.bin"));
+  const sourceIssues = sourcePaths.some(path => diagnosticResults[path] && diagnosticResults[path] !== "ok");
+  const payloadMissing = diagnosticResults["vendor/wobkot/src/ps4/payload.bin"] === "missing";
+  const payloadError = diagnosticResults["vendor/wobkot/src/ps4/payload.bin"] === "error";
+  diagnosticsSummary.textContent = sourceIssues ? labels.diagnosticSummaryIssue :
+    payloadError ? labels.diagnosticSummaryIssue :
+    payloadMissing ? labels.diagnosticSummaryPayload : labels.diagnosticSummaryOk;
+  diagnosticsSummary.className = "diagnostics-summary " + (sourceIssues || payloadError ? "has-issues" : payloadMissing ? "is-blocked" : "is-ok");
+}
+async function runDiagnostics() {
+  if (!diagnosticsList || !diagnosticsSummary) return;
+  diagnosticResults = {};
+  renderDiagnostics();
+  await Promise.all(diagnosticPaths.map(async path => {
+    diagnosticResults[path] = await checkStaticPath(path);
+    renderDiagnostics();
+  }));
+}
+const recheckButton = document.getElementById("recheckDiagnostics");
+if (recheckButton) recheckButton.addEventListener("click", runDiagnostics);
+
 setLanguage("ar");
 checkPayload();
+runDiagnostics();
