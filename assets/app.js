@@ -18,7 +18,7 @@ let language="ar";
 const detectedFirmware=document.getElementById("detectedFirmware");
 function detectFirmware(){
   const ua=navigator.userAgent||"";
-  const match=/PlayStation\\s+(\\d+)[/ ](\\d+)\\.(\\d+)/.exec(ua);
+  const match=/PlayStation\s+(\\d+)[/ ](\\d+)\\.(\\d+)/.exec(ua);
   if(!match){
     detectedFirmware.textContent=language==="ar"?"افتح الموقع من متصفح PS4":"Open in PS4 browser";
     detectedFirmware.title=language==="ar"?"لم يتم التعرف على متصفح PlayStation":"No PlayStation browser signature found";
