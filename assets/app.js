@@ -5,7 +5,9 @@ const translations={
     ps4Payload:"ملف PS4 PAYLOAD",payloadMissing:"حالة ملف PAYLOAD",payloadDesc:"تعليمات Wobkot الأصلية تتطلب هذا الملف، لكنه غير موجود في المستودع الأصلي.",blocked:"متوقف",afterglowStage:"مرحلة AFTERGLOW",integratedUpstream:"مضمنة في Wobkot",afterglowDesc:"تم الاحتفاظ بها ضمن مسار PS4 الأصلي في Wobkot؛ ولا يزال التوافق بحاجة إلى اختبار على الجهاز.",review:"مراجعة",
     payloadCheckPending:"جارٍ التحقق من وجود ملف الحمولة…",payloadCheckFound:"تم العثور على الملف؛ التشغيل لا يزال متوقفًا حتى مراجعة التوافق والاختبار على جهاز حقيقي.",payloadCheckMissing:"لم يُعثر على payload.bin في مسار التشغيل المطلوب.",payloadCheckFailed:"تعذر التحقق من الملف (مشكلة شبكة أو استضافة). سيبقى التشغيل متوقفًا.",
     notice:"لم يتم تشغيل الاستغلال من هذه الصفحة بعد. لن نعرض زر تهكير وهمياً أو ندعي اختبار دعم إصدار معين حتى نحل مشكلة ملف PS4 المفقود ونتحقق من سلسلة الاستغلال على جهاز حقيقي.",
-    firmwareCoverage:"تغطية إصدارات النظام",targetRange:"النطاق المستهدف",rangeDesc:"يوثق مشروع Wobkot الأصلي دعم PS4 ضمن هذا النطاق. يعتمد التشغيل الفعلي على ملف الحمولة المطابق والتحقق العملي.",upstreamSources:"المصادر الأصلية",wobkotCredit:"مصدر الاستغلال الأساسي · MIT",afterglowCredit:"مرجع منفصل فقط · AGPL-3.0",footer:"مشروع مستقل. نحافظ على نسب الفضل وتراخيص المصادر الأصلية."
+    firmwareCoverage:"تغطية إصدارات النظام",targetRange:"النطاق المستهدف",rangeDesc:"يوثق مشروع Wobkot الأصلي دعم PS4 ضمن هذا النطاق. يعتمد التشغيل الفعلي على ملف الحمولة المطابق والتحقق العملي.",upstreamSources:"المصادر الأصلية",wobkotCredit:"مصدر الاستغلال الأساسي · MIT",afterglowCredit:"مرجع منفصل فقط · AGPL-3.0",footer:"مشروع مستقل. نحافظ على نسب الفضل وتراخيص المصادر الأصلية.",
+    diagnosticsKicker:"فحص الاستضافة",diagnosticsTitle:"فحص ملفات المحرك",recheck:"إعادة الفحص",diagnosticsIntro:"نتحقق من أن ملفات المصدر الأصلية تُقدَّم من استضافة GitHub Pages. هذا الفحص لا يشغّل الاستغلال ولا يثبت توافقه.",
+    diagnosticChecking:"جارٍ فحص الملفات…",diagnosticOk:"متاح",diagnosticMissing:"غير موجود",diagnosticError:"تعذر الوصول",diagnosticSummaryChecking:"جارٍ فحص ملفات الاستضافة…",diagnosticSummaryOk:"ملفات المصدر المطلوبة متاحة عبر الاستضافة. ملف الحمولة منفصل ولا يتم تشغيله.",diagnosticSummaryIssue:"هناك ملفات مصدر لا تُقدَّم بشكل صحيح. راجع الحالات أدناه.",diagnosticSummaryPayload:"ملفات المصدر متاحة، لكن payload.bin غير موجود؛ لذلك يظل التشغيل متوقفًا."
   },
   en:{
     projectStatus:"SOURCE REVIEW",eyebrow:"INDEPENDENT PROJECT · XPANGWAN",heroLine:"The Wobkot",heroAccent:"Exploit Experience.",intro:"A dedicated PS4 host built around the original Wobkot WebKit exploit. Focused on a clean interface, accurate firmware handling and a reliable execution path.",
@@ -13,7 +15,9 @@ const translations={
     ps4Payload:"PS4 PAYLOAD",payloadMissing:"PAYLOAD FILE STATUS",payloadDesc:"The upstream Wobkot README requires this file, but it is not included in the upstream repository.",blocked:"BLOCKED",afterglowStage:"AFTERGLOW STAGE",integratedUpstream:"Included by Wobkot",afterglowDesc:"Kept as part of the original Wobkot PS4 execution path; compatibility still needs device testing.",review:"REVIEW",
     payloadCheckPending:"Checking whether the payload file exists…",payloadCheckFound:"File found; execution remains blocked pending compatibility review and real-device testing.",payloadCheckMissing:"payload.bin was not found at the required runtime path.",payloadCheckFailed:"Could not verify the file (network or hosting error). Execution remains blocked.",
     notice:"The exploit is not launched from this page yet. We will not show a fake jailbreak button or claim firmware support is tested until the missing PS4 payload is resolved and the chain is verified on hardware.",
-    firmwareCoverage:"FIRMWARE COVERAGE",targetRange:"Target range",rangeDesc:"Wobkot upstream documents PS4 support across this range. Actual end-to-end support depends on the matching payload and verification.",upstreamSources:"UPSTREAM SOURCES",wobkotCredit:"Primary exploit source · MIT",afterglowCredit:"Separate reference only · AGPL-3.0",footer:"Independent project. Credits and upstream licenses are preserved."
+    firmwareCoverage:"FIRMWARE COVERAGE",targetRange:"Target range",rangeDesc:"Wobkot upstream documents PS4 support across this range. Actual end-to-end support depends on the matching payload and verification.",upstreamSources:"UPSTREAM SOURCES",wobkotCredit:"Primary exploit source · MIT",afterglowCredit:"Separate reference only · AGPL-3.0",footer:"Independent project. Credits and upstream licenses are preserved.",
+    diagnosticsKicker:"HOST DIAGNOSTICS",diagnosticsTitle:"Runtime file availability",recheck:"RECHECK",diagnosticsIntro:"Checks whether original source files are served by this GitHub Pages deployment. This does not execute or validate the exploit.",
+    diagnosticChecking:"Checking files…",diagnosticOk:"Available",diagnosticMissing:"Missing",diagnosticError:"Unreachable",diagnosticSummaryChecking:"Checking hosted files…",diagnosticSummaryOk:"Required source files are being served. The payload file remains separate and is not executed.",diagnosticSummaryIssue:"Some source files are not being served correctly. Review the statuses below.",diagnosticSummaryPayload:"Source files are available, but payload.bin is missing; execution remains blocked."
   }
 };
 let language="ar";
@@ -127,10 +131,12 @@ function renderDiagnostics() {
   const sourceIssues = sourcePaths.some(path => diagnosticResults[path] && diagnosticResults[path] !== "ok");
   const payloadMissing = diagnosticResults["vendor/wobkot/src/ps4/payload.bin"] === "missing";
   const payloadError = diagnosticResults["vendor/wobkot/src/ps4/payload.bin"] === "error";
-  diagnosticsSummary.textContent = sourceIssues ? labels.diagnosticSummaryIssue :
+  const allChecked = diagnosticPaths.every(path => diagnosticResults[path]);
+  diagnosticsSummary.textContent = !allChecked ? labels.diagnosticSummaryChecking :
+    sourceIssues ? labels.diagnosticSummaryIssue :
     payloadError ? labels.diagnosticSummaryIssue :
     payloadMissing ? labels.diagnosticSummaryPayload : labels.diagnosticSummaryOk;
-  diagnosticsSummary.className = "diagnostics-summary " + (sourceIssues || payloadError ? "has-issues" : payloadMissing ? "is-blocked" : "is-ok");
+  diagnosticsSummary.className = "diagnostics-summary " + (!allChecked ? "is-checking" : sourceIssues || payloadError ? "has-issues" : payloadMissing ? "is-blocked" : "is-ok");
 }
 async function runDiagnostics() {
   if (!diagnosticsList || !diagnosticsSummary) return;
