@@ -3,15 +3,17 @@ const translations={
     projectStatus:"دمج النواة",eyebrow:"مشروع مستقل · XPANGWAN",heroLine:"تجربة استغلال",heroAccent:"Wobkot الحقيقية.",intro:"مضيف PS4 مخصص مبني حول استغلال WebKit الأصلي Wobkot، مع واجهة واضحة وتعامل دقيق مع إصدارات النظام ومسار تشغيل موثوق.",
     targetFirmware:"إصدارات النظام المستهدفة",detectedFirmware:"إصدار النظام المكتشف",engine:"المحرك الأساسي",maintainer:"تطوير",systemOverview:"نظرة عامة على النظام",integrationStatus:"حالة الدمج",notReady:"غير جاهز للتشغيل",wobkotCore:"نواة WOBKOT",sourceImported:"تم إدراج المصدر",coreDesc:"تم وضع كود Wobkot الأصلي لمرحلة WebKit ومرحلة النواة داخل المستودع.",staged:"مُدرج",
     ps4Payload:"ملف PS4 PAYLOAD",payloadMissing:"ملف payload.bin غير موجود",payloadDesc:"تعليمات Wobkot الأصلية تتطلب هذا الملف، لكنه غير موجود في المستودع الأصلي.",blocked:"متوقف",afterglowStage:"مرحلة AFTERGLOW",integratedUpstream:"مضمنة في Wobkot",afterglowDesc:"تم الاحتفاظ بها ضمن مسار PS4 الأصلي في Wobkot؛ ولا يزال التوافق بحاجة إلى اختبار على الجهاز.",review:"مراجعة",
+    payloadCheckPending:"جارٍ التحقق من وجود ملف الحمولة…",payloadCheckFound:"تم العثور على الملف؛ التشغيل لا يزال متوقفًا حتى مراجعة التوافق والاختبار على جهاز حقيقي.",payloadCheckMissing:"لم يُعثر على payload.bin في مسار التشغيل المطلوب.",payloadCheckFailed:"تعذر التحقق من الملف (مشكلة شبكة أو استضافة). سيبقى التشغيل متوقفًا.",
     notice:"لم يتم تشغيل الاستغلال من هذه الصفحة بعد. لن نعرض زر تهكير وهمياً أو ندعي اختبار دعم إصدار معين حتى نحل مشكلة ملف PS4 المفقود ونتحقق من سلسلة الاستغلال على جهاز حقيقي.",
-    firmwareCoverage:"تغطية إصدارات النظام",targetRange:"النطاق المستهدف",rangeDesc:"يوثق مشروع Wobkot الأصلي دعم PS4 ضمن هذا النطاق. يعتمد التشغيل الفعلي على ملف الحمولة المطابق والتحقق العملي.",upstreamSources:"المصادر الأصلية",wobkotCredit:"مصدر الاستغلال الأساسي · MIT",afterglowCredit:"مرجع مرحلة النواة · AGPL-3.0",footer:"مشروع مستقل. نحافظ على نسب الفضل وتراخيص المصادر الأصلية."
+    firmwareCoverage:"تغطية إصدارات النظام",targetRange:"النطاق المستهدف",rangeDesc:"يوثق مشروع Wobkot الأصلي دعم PS4 ضمن هذا النطاق. يعتمد التشغيل الفعلي على ملف الحمولة المطابق والتحقق العملي.",upstreamSources:"المصادر الأصلية",wobkotCredit:"مصدر الاستغلال الأساسي · MIT",afterglowCredit:"مرجع منفصل فقط · AGPL-3.0",footer:"مشروع مستقل. نحافظ على نسب الفضل وتراخيص المصادر الأصلية."
   },
   en:{
     projectStatus:"CORE INTEGRATION",eyebrow:"INDEPENDENT PROJECT · XPANGWAN",heroLine:"The Wobkot",heroAccent:"Exploit Experience.",intro:"A dedicated PS4 host built around the original Wobkot WebKit exploit. Focused on a clean interface, accurate firmware handling and a reliable execution path.",
     targetFirmware:"TARGET FIRMWARE",detectedFirmware:"DETECTED FIRMWARE",engine:"PRIMARY ENGINE",maintainer:"MAINTAINED BY",systemOverview:"SYSTEM OVERVIEW",integrationStatus:"Integration status",notReady:"NOT READY TO RUN",wobkotCore:"WOBKOT CORE",sourceImported:"Source imported",coreDesc:"Original PS4 userland and kernel-stage code is staged in the repository.",staged:"STAGED",
     ps4Payload:"PS4 PAYLOAD",payloadMissing:"payload.bin missing",payloadDesc:"The upstream Wobkot README requires this file, but it is not included in the upstream repository.",blocked:"BLOCKED",afterglowStage:"AFTERGLOW STAGE",integratedUpstream:"Included by Wobkot",afterglowDesc:"Kept as part of the original Wobkot PS4 execution path; compatibility still needs device testing.",review:"REVIEW",
+    payloadCheckPending:"Checking whether the payload file exists…",payloadCheckFound:"File found; execution remains blocked pending compatibility review and real-device testing.",payloadCheckMissing:"payload.bin was not found at the required runtime path.",payloadCheckFailed:"Could not verify the file (network or hosting error). Execution remains blocked.",
     notice:"The exploit is not launched from this page yet. We will not show a fake jailbreak button or claim firmware support is tested until the missing PS4 payload is resolved and the chain is verified on hardware.",
-    firmwareCoverage:"FIRMWARE COVERAGE",targetRange:"Target range",rangeDesc:"Wobkot upstream documents PS4 support across this range. Actual end-to-end support depends on the matching payload and verification.",upstreamSources:"UPSTREAM SOURCES",wobkotCredit:"Primary exploit source · MIT",afterglowCredit:"Kernel-stage reference · AGPL-3.0",footer:"Independent project. Credits and upstream licenses are preserved."
+    firmwareCoverage:"FIRMWARE COVERAGE",targetRange:"Target range",rangeDesc:"Wobkot upstream documents PS4 support across this range. Actual end-to-end support depends on the matching payload and verification.",upstreamSources:"UPSTREAM SOURCES",wobkotCredit:"Primary exploit source · MIT",afterglowCredit:"Separate reference only · AGPL-3.0",footer:"Independent project. Credits and upstream licenses are preserved."
   }
 };
 let language="ar";
@@ -38,6 +40,25 @@ function detectFirmware(){
     detectedFirmware.style.color="#d5ad69";
   }
 }
+let payloadAvailability="checking";
+const payloadRuntime=document.getElementById("payloadRuntime");
+function renderPayloadStatus(){
+  if(!payloadRuntime) return;
+  const key=payloadAvailability==="found"?"payloadCheckFound":
+    payloadAvailability==="missing"?"payloadCheckMissing":
+    payloadAvailability==="failed"?"payloadCheckFailed":"payloadCheckPending";
+  payloadRuntime.textContent=translations[language][key];
+}
+async function checkPayload(){
+  const path=window.XPWobkotFirmware.TARGET.requiredFiles[0];
+  try{
+    const response=await fetch(path,{method:"HEAD",cache:"no-store"});
+    payloadAvailability=response.ok?"found":"missing";
+  }catch(_error){
+    payloadAvailability="failed";
+  }
+  renderPayloadStatus();
+}
 const languageButton=document.getElementById("language");
 function setLanguage(next){
   language=next;
@@ -49,6 +70,8 @@ function setLanguage(next){
   });
   languageButton.textContent=next==="ar"?"EN":"AR";
   detectFirmware();
+  renderPayloadStatus();
 }
 languageButton.addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
 setLanguage("ar");
+checkPayload();
