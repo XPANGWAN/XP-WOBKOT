@@ -17,6 +17,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Check XP dashboard JavaScript
         run: node --check assets/app.js
+      - name: Test firmware routing and range guard
+        run: node --test tests/firmware.test.js
       - name: Parse vendored Wobkot JavaScript
         run: |
           find vendor/wobkot/src -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
