@@ -189,29 +189,29 @@ jobs:
             <a href="https://github.com/saudid0s/1404hen" style="color:#f9a8d4;font-weight:700">Official 1404hen source, requirements and compatibility ↗</a>
           </aside>
           """
-          # XP branding for WebKitty's cache control and About heading.
+          # XP branding: target the exact upstream controls and override the upstream blue cache styling.
           xp_cache_branding = """
+          <style id="xp-cache-branding-style">
+            #updateCache { background:#ec4899 !important; color:#170811 !important; border:1px solid #f472b6 !important; }
+            #updateCache:hover { background:#be185d !important; color:#fff !important; }
+            #about-popup h2 { color:#f472b6 !important; }
+          </style>
           <script id="xp-cache-branding">
           (function () {
             function applyXpBranding() {
-              var cacheButton = document.getElementById("updateCache");
-              if (cacheButton && cacheButton.textContent.trim() !== "XP CACHE") {
+              var cacheButton = document.querySelector("#updateCache");
+              if (cacheButton) {
                 cacheButton.textContent = "XP CACHE";
+                cacheButton.setAttribute("aria-label", "XP CACHE");
+                cacheButton.setAttribute("title", "XP CACHE");
               }
-              document.querySelectorAll("h2").forEach(function (heading) {
-                var label = (heading.textContent || "").trim().toLowerCase();
-                if ((label === "about" || label.indexOf("about ") === 0 || label.indexOf("about webkitty") === 0) &&
-                    heading.textContent.trim() !== "ABOUT XP") {
-                  heading.textContent = "ABOUT XP";
-                }
-              });
+              var aboutHeading = document.querySelector("#about-popup > h2");
+              if (aboutHeading) aboutHeading.textContent = "ABOUT XP";
             }
-            if (document.readyState === "loading") {
-              document.addEventListener("DOMContentLoaded", applyXpBranding);
-            } else {
-              applyXpBranding();
-            }
-            var observer = new MutationObserver(applyXpBranding);
+            applyXpBranding();
+            document.addEventListener("DOMContentLoaded", applyXpBranding);
+            window.addEventListener("load", applyXpBranding);
+            var observer = new MutationObserver(function () { applyXpBranding(); });
             observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
           })();
           </script>
