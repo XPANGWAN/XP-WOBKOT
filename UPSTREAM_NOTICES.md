@@ -20,6 +20,37 @@ The PS4 Wobkot source tree includes its own `src/ps4/afterglow.js` stage. XP WOB
 - Use in XP WOBKOT: feature and compatibility reference only.
 - No WebKitty source files are intentionally copied into this repository.
 
+## License inventory and dependency boundaries
+
+The only source tree intentionally vendored as code in the current integration is
+Wobkot, retained under its supplied MIT license. Wobkot's README lists several
+research projects and technical references; a mention in that README does not
+by itself mean their source files are copied into this repository.
+
+The following licenses were independently checked at the referenced
+repositories' root license files during this review:
+
+| Project | License observed | Use in XP WOBKOT |
+|---|---|---|
+| Wobkot | MIT (upstream-supplied LICENSE.txt) | Vendored source |
+| CSSFontFace-Exploit | MIT | Upstream reference only |
+| Relapse-Exploit | MIT | Upstream reference only |
+| psfree-lapse | AGPL-3.0 | Upstream reference only |
+| vue-after-free | GPL-3.0 | Upstream reference only |
+| PS4 14 Afterglow | AGPL-3.0 | Separate technical reference only |
+| afterglow-web | AGPL-3.0 | Upstream reference only |
+| WebKitty | AGPL-3.0 | Feature/compatibility reference only |
+
+Some links in Wobkot's README did not expose a root LICENSE file at the
+checked path, so their exact license is not asserted here. No code or binaries
+from those references are intentionally copied into XP WOBKOT.
+
+Before copying any referenced implementation, patch, or binary, review its
+exact file-level provenance, license, copyright notices, and any transitive
+components. Where a component is AGPL/GPL, evaluate distribution and
+corresponding-source obligations before integrating it. XP WOBKOT can
+accommodate multiple licenses; it will not silently relicense third-party work.
+
 ## Important
 
 A license on one repository does not automatically relicense code from a separate upstream dependency. Before adding any further exploit, payload, or kernel-stage files, verify the exact source, copyright, and license of those files and preserve all required notices.
