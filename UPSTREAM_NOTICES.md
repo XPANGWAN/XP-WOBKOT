@@ -51,6 +51,20 @@ components. Where a component is AGPL/GPL, evaluate distribution and
 corresponding-source obligations before integrating it. XP WOBKOT can
 accommodate multiple licenses; it will not silently relicense third-party work.
 
+## Upstream synchronization and excluded files
+
+The source import was compared with the upstream Wobkot Git tree inspected on
+2026-12-20. See [docs/UPSTREAM_SYNC.md](docs/UPSTREAM_SYNC.md) for the inspected
+tree identity and the retained/excluded file list.
+
+In particular, upstream `localhost.pem` was inspected and contains a
+`PRIVATE KEY` PEM block. It is deliberately not copied into XP WOBKOT.
+Upstream `host.py` depends on that local TLS certificate and is not used by
+the GitHub Pages deployment. PS5-specific source files are also excluded
+because this repository targets PS4 only. The PS4 payload is absent from the
+upstream tracked tree and is listed in upstream's `.gitignore`; it must be
+supplied separately with verified provenance before runtime integration.
+
 ## Important
 
 A license on one repository does not automatically relicense code from a separate upstream dependency. Before adding any further exploit, payload, or kernel-stage files, verify the exact source, copyright, and license of those files and preserve all required notices.
