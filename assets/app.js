@@ -17,28 +17,26 @@ const translations={
 let language="ar";
 const detectedFirmware=document.getElementById("detectedFirmware");
 function detectFirmware(){
-  const ua=navigator.userAgent||"";
-  const match=/PlayStation\s+(\d+)[/ ](\d+)\.(\d+)/.exec(ua);
-  if(!match){
+  const parsed=window.XPWobkotFirmware.parseUserAgent(navigator.userAgent||"");
+  if(!parsed){
     detectedFirmware.textContent=language==="ar"?"افتح الموقع من متصفح PS4":"Open in PS4 browser";
     detectedFirmware.title=language==="ar"?"لم يتم التعرف على متصفح PlayStation":"No PlayStation browser signature found";
+    detectedFirmware.style.color="";
     return;
   }
-  const consoleId=Number.parseInt(match[1],10);
-  const major=Number.parseInt(match[2],10);
-  const minor=Number.parseInt(match[3],16);
-  const version=major+"."+minor.toString(16).padStart(2,"0");
-  if(consoleId!==4){
-    detectedFirmware.textContent="PS"+consoleId+" · "+version;
-    detectedFirmware.title=language==="ar"?"هذا المشروع مخصص لـ PS4":"This project targets PS4 only";
-    return;
+  const route=window.XPWobkotFirmware.resolve(parsed.console,parsed);
+  detectedFirmware.textContent=parsed.label+" · PS"+parsed.console;
+  if(route.supportedRange){
+    detectedFirmware.title=language==="ar"
+      ?"ضمن النطاق المستهدف 9.00–14.02؛ التشغيل متوقف حتى توفير payload.bin والتحقق على الجهاز"
+      :"Within target range 9.00–14.02; launch remains blocked pending payload.bin and hardware verification";
+    detectedFirmware.style.color="#d5ad69";
+  }else{
+    detectedFirmware.title=language==="ar"
+      ?"هذا الإصدار خارج نطاق XP WOBKOT (PS4 9.00–14.02)"
+      :"Outside XP WOBKOT target range (PS4 9.00–14.02)";
+    detectedFirmware.style.color="#d5ad69";
   }
-  const supported=(major>9||major===9&&minor>=0)&&(major<14||major===14&&minor<=2);
-  detectedFirmware.textContent=version+(supported?" · PS4":" · PS4");
-  detectedFirmware.title=supported
-    ?(language==="ar"?"إصدار ضمن النطاق الموثق من Wobkot؛ لم يتم اختبار التنفيذ هنا":"Within Wobkot's documented range; execution is not verified here")
-    :(language==="ar"?"خارج النطاق الموثق 9.00–14.02":"Outside documented 9.00–14.02 range");
-  detectedFirmware.style.color=supported?"#a7c7b2":"#d5ad69";
 }
 const languageButton=document.getElementById("language");
 function setLanguage(next){
