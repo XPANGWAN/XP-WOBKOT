@@ -41,3 +41,7 @@ jobs:
           test -s vendor/wobkot/src/ps4/impl.js
           test -s vendor/wobkot/src/ps4/afterglow.js
           test -s vendor/wobkot/LICENSE.txt
+          test ! -e vendor/wobkot/localhost.pem
+          test ! -e vendor/wobkot/src/ps4/payload.bin
+          test ! -e vendor/wobkot/src/ps5/impl.js
+          test ! -e vendor/wobkot/src/ps5/relapse.js
