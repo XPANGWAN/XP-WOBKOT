@@ -27,7 +27,7 @@
     if (!Number.isInteger(major) || !Number.isInteger(minor)) return null;
     return {
       console: Number(match[1]), major, minor,
-      label: major + "." + minor.toString(16).padStart(2, "0")
+      label: major + "." + String(minor).padStart(2, "0")
     };
   }
   function isAfterglowWebReferenceVersion(version) {
