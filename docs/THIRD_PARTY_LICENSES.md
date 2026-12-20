@@ -43,3 +43,12 @@ payload, patch, or binary in a repository.
 
 This inventory is a development record, not legal advice. It must be updated
 whenever new third-party files are added or their provenance changes.
+
+
+## Additional reference reviewed
+
+| Project | License/provenance observed | Copied into XP WOBKOT? |
+|---|---|---|
+| [odiecay/pwn](https://github.com/odiecay/pwn) | Repository contains MIT Wobkot notices and AGPL-3.0 Afterglow components; documents GoldHEN as GPL-3.0 and separately licensed payloads | No; reference only |
+
+The reference host's `PAYLOADS.md` states that its legacy Wobkot `src/ps4/payload.bin` is not bundled because the correct payload depends on firmware. Its Afterglow binaries and patch sets are part of that separate distribution and have not been copied. See [REFERENCE_HOST_AUDIT.md](REFERENCE_HOST_AUDIT.md).
