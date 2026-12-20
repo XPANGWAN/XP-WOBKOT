@@ -23,12 +23,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload dashboard
+      - name: Prepare licensed WebKitty host
+        run: |
+          mkdir -p dist
+          cp -a vendor/webkitty/. dist/
+          rm -f dist/CNAME
+          sed -i 's/<title>WebKitty<\/title>/<title>XP WOBKOT powered by WebKitty<\/title>/' dist/index.html
+      - name: Upload host
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy dashboard
         id: deployment
         uses: actions/deploy-pages@v4
