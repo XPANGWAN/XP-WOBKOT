@@ -142,6 +142,23 @@ jobs:
                   raise SystemExit("WebKitty index.html has no closing body tag; refusing to publish without attribution.")
               html = html.replace("</body>", credits + "\n</body>", 1)
 
+          # Add the XP project owner directly inside WebKitty's visible About > Credits list.
+          owner_credit = """
+          <div id="xp-wobkot-owner-credit" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;margin:1rem 0 .5rem;padding:.85rem 1rem;text-align:center;background:rgba(244,114,182,.09);border:1px solid rgba(244,114,182,.42);border-radius:12px">
+            <strong style="color:#f472b6;font-size:1rem;letter-spacing:.04em">XPANGWAN</strong>
+            <span style="color:#f9a8d4;font-size:.82rem;font-weight:600">Project Creator &amp; Lead Maintainer — XP WOBKOT</span>
+            <span style="color:#d8c8d5;font-size:.75rem">Independent project setup, dashboard, integration, branding and deployment.</span>
+            <a href="https://github.com/XPANGWAN/XP-WOBKOT" target="_blank" rel="noopener" style="color:#f472b6;font-size:.75rem;text-decoration:underline">Official XP WOBKOT repository</a>
+          </div>
+          """
+          if 'id="xp-wobkot-owner-credit"' not in html:
+              close_about = '''            <button onclick="aboutPopup()"
+                          class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                          id="close-about">'''
+              if close_about not in html:
+                  raise SystemExit("WebKitty About credits close button not found; refusing to publish without visible XPANGWAN credit.")
+              html = html.replace(close_about, owner_credit + "\\n" + close_about, 1)
+
           note = """
           <aside id="xp-wobkot-fw1404" style="position:relative;z-index:30;max-width:960px;margin:1.5rem auto;padding:1rem 1.25rem;background:#100b12;border:1px solid rgba(244,114,182,.38);border-radius:14px;color:#f8f4f8;font:14px/1.7 system-ui,sans-serif">
             <strong style="color:#f472b6">XP WOBKOT · PS4 Firmware 14.04</strong>
