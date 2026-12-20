@@ -65,17 +65,27 @@ jobs:
           """
           if 'id="xp-wobkot-tab-title"' not in html:
               html = html.replace("</head>", title_guard + "\n</head>", 1)
-          # The upstream language loader sets document.title from projectName after startup.
-          # Patch that source variable so the tab title remains XPWOBKOT.
-          initial_js = Path("dist/includes/js/initial.js")
-          if initial_js.exists():
-              js = initial_js.read_text(encoding="utf-8")
-              js = js.replace('var projectName = "WebKitty";', 'var projectName = "XPWOBKOT";')
-              if 'var projectName = "WebKitty";' in js:
-                  raise SystemExit("Could not patch WebKitty projectName in initial.js")
-              initial_js.write_text(js, encoding="utf-8")
-          else:
-              raise SystemExit("Expected upstream includes/js/initial.js was not found.")
+          # Patch every runtime source that can overwrite the browser tab title.
+          js_dir = Path("dist/includes/js")
+          required_title_files = ("initial.js", "language.js", "cache.js")
+          for filename in required_title_files:
+              js_path = js_dir / filename
+              if not js_path.exists():
+                  raise SystemExit(f"Expected upstream title source was not found: {js_path}")
+              js = js_path.read_text(encoding="utf-8")
+              if filename == "initial.js":
+                  js = re.sub(r'var\s+projectName\s*=\s*["\']WebKitty["\']\s*;', 'var projectName = "XPWOBKOT";', js)
+                  if not re.search(r'var\s+projectName\s*=\s*["\']XPWOBKOT["\']\s*;', js):
+                      raise SystemExit("Could not set projectName to XPWOBKOT in initial.js")
+              elif filename == "language.js":
+                  js, count = re.subn(r'document\.title\s*=\s*projectName\s*;', 'document.title = "XPWOBKOT";', js)
+                  if count != 1:
+                      raise SystemExit("Could not patch the language loader's document.title assignment")
+              elif filename == "cache.js":
+                  js = js.replace(' : "WebKitty";', ' : "XP CACHE — XP WOBKOT";')
+                  if ' : "WebKitty";' in js:
+                      raise SystemExit("Could not patch the cache page's WebKitty title fallback")
+              js_path.write_text(js, encoding="utf-8")
 
           # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
           upstream_redirect = """        // redirect to http request
