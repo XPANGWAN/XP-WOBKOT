@@ -27,7 +27,7 @@ test("dashboard does not expose or load the upstream runner", () => {
 
   assert.doesNotMatch(html, /vendor\/wobkot\/index\.html/);
   assert.doesNotMatch(html, /vendor\/wobkot\/src\/main\.js/);
-  assert.doesNotMatch(app, /vendor\/wobkot\/src\/main\.js/);
+  assert.doesNotMatch(app, /createElement\(["']script["']\)/, "the XP dashboard must not inject the upstream runner");
   assert.equal(fs.existsSync(path.join(root, "vendor/wobkot/src/ps4/payload.bin")), false);
 });
 
