@@ -30,7 +30,7 @@ The upstream host may offer to redirect PS4 browsers to its HTTP host for compat
 
 ## Licensing
 
-The top-level `LICENSE` applies only to original XP-authored files where stated. WebKitty remains under **AGPL-3.0** in its own submodule, and Wobkot retains its upstream **MIT** notice. Payloads and other third-party components keep their own licenses and attributions. See [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md).
+The top-level `LICENSE` applies only to original XP-authored files where stated. WebKitty remains under **AGPL-3.0** in its own submodule, and Wobkot retains its upstream **MIT** notice. Payloads and other third-party components keep their own licenses and attributions. See [CREDITS.md](CREDITS.md), [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md), and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md).
 
 ## Important limitations
 
