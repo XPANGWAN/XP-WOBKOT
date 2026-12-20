@@ -17,6 +17,7 @@ test("dashboard exposes an accessible live payload status", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
   const app = fs.readFileSync(path.join(__dirname, "..", "assets", "app.js"), "utf8");
   assert.match(html, /id="payloadRuntime"[^>]*aria-live="polite"/);
+  assert.doesNotMatch(html, /vendor\/wobkot\/src\/main\.js/, "the upstream runner must not execute before explicit runtime integration");
   assert.match(app, /payloadCheckMissing/);
   assert.match(app, /payloadCheckFailed/);
   assert.match(app, /method:"HEAD"/);
