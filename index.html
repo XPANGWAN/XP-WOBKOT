@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090a0c">
+  <meta name="description" content="XP WOBKOT — PS4 WebKit exploit host based on the original Wobkot project.">
+  <title>XP WOBKOT</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="XP WOBKOT home">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 8h10l6 9 6-9h5L25 20l9 12H23l-6-9-6 9H6l9-12L7 8Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 4v32" stroke="currentColor" stroke-width="1" opacity=".25"/></svg></span>
+      <span><strong>XP WOBKOT</strong><small>PLAYSTATION 4 EXPLOIT HOST</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="status"><i></i><span data-i18n="projectStatus">CORE INTEGRATION</span></span>
+      <button class="lang" id="language" type="button" aria-label="Switch language">EN</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">INDEPENDENT PROJECT · XPANGWAN</span></div>
+      <h1><span data-i18n="heroLine">The Wobkot</span><br><em data-i18n="heroAccent">Exploit Experience.</em></h1>
+      <p class="intro" data-i18n="intro">A dedicated PS4 host built around the original Wobkot WebKit exploit. Focused on a clean interface, accurate firmware handling and a reliable execution path.</p>
+      <div class="hero-meta">
+        <div><small data-i18n="targetFirmware">TARGET FIRMWARE</small><strong>9.00 — 14.02</strong></div>
+        <div><small data-i18n="engine">PRIMARY ENGINE</small><strong>WOBKOT</strong></div>
+        <div><small data-i18n="maintainer">MAINTAINED BY</small><strong>XPANGWAN</strong></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><span class="section-kicker" data-i18n="systemOverview">SYSTEM OVERVIEW</span><h2 data-i18n="integrationStatus">Integration status</h2></div>
+        <span class="tag tag-warn" data-i18n="notReady">NOT READY TO RUN</span>
+      </div>
+      <div class="status-grid">
+        <article class="status-card">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>
+          <div><small data-i18n="wobkotCore">WOBKOT CORE</small><strong data-i18n="sourceImported">Source imported</strong><p data-i18n="coreDesc">Original PS4 userland and kernel-stage code is staged in the repository.</p></div>
+          <span class="state state-ok" data-i18n="staged">STAGED</span>
+        </article>
+        <article class="status-card">
+          <div class="card-icon icon-warn"><svg viewBox="0 0 24 24"><path d="M12 8v5m0 4h.01"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3l-7.5-13.1a2 2 0 0 0-3.4 0Z"/></svg></div>
+          <div><small data-i18n="ps4Payload">PS4 PAYLOAD</small><strong data-i18n="payloadMissing">payload.bin missing</strong><p data-i18n="payloadDesc">The upstream Wobkot README requires this file, but it is not included in the upstream repository.</p></div>
+          <span class="state state-warn" data-i18n="blocked">BLOCKED</span>
+        </article>
+        <article class="status-card">
+          <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div>
+          <div><small data-i18n="afterglowStage">AFTERGLOW STAGE</small><strong data-i18n="integratedUpstream">Included by Wobkot</strong><p data-i18n="afterglowDesc">Kept as part of the original Wobkot PS4 execution path; compatibility still needs device testing.</p></div>
+          <span class="state state-info" data-i18n="review">REVIEW</span>
+        </article>
+      </div>
+      <div class="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+        <p data-i18n="notice">The exploit is not launched from this page yet. We will not show a fake jailbreak button or claim firmware support is tested until the missing PS4 payload is resolved and the chain is verified on hardware.</p>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <article class="mini-panel">
+        <div class="mini-heading"><span class="section-kicker" data-i18n="firmwareCoverage">FIRMWARE COVERAGE</span><span class="range">9.00 — 14.02</span></div>
+        <h3 data-i18n="targetRange">Target range</h3>
+        <p data-i18n="rangeDesc">Wobkot upstream documents PS4 support across this range. Actual end-to-end support depends on the matching payload and verification.</p>
+        <div class="range-track"><span></span></div>
+        <div class="range-labels"><span>9.00</span><span>14.02</span></div>
+      </article>
+      <article class="mini-panel links-panel">
+        <span class="section-kicker" data-i18n="upstreamSources">UPSTREAM SOURCES</span>
+        <a href="https://github.com/ufm42/wobkot" target="_blank" rel="noopener"><span><b>Wobkot</b><small data-i18n="wobkotCredit">Primary exploit source · MIT</small></span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="https://github.com/Vaisah/ps4-14-afterglow" target="_blank" rel="noopener"><span><b>Afterglow</b><small data-i18n="afterglowCredit">Kernel-stage reference · AGPL-3.0</small></span><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </article>
+    </section>
+  </main>
+
+  <footer><span>XP WOBKOT <i>·</i> XPANGWAN</span><span data-i18n="footer">Independent project. Credits and upstream licenses are preserved.</span></footer>
+  <script src="assets/app.js"></script>
+</body>
+</html>
