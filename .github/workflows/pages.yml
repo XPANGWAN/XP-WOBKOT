@@ -103,6 +103,23 @@ jobs:
             [aria-pressed="true"], [aria-current="true"], .active, .selected { outline-color:var(--xp-pink) !important; }
             :disabled { opacity:.55; }
             @media (max-width: 640px) { #initial-screen { padding-left: 14px !important; padding-right: 14px !important; } }
+            /* Final palette lock: neutral surfaces + XP pink only. Normalize remaining Tailwind and inline accent colors. */
+            :root {
+              color-scheme:dark !important;
+              --blue-50:#2a1422;--blue-100:#35172a;--blue-200:#55213c;--blue-300:#8f3b63;--blue-400:#f08abd;--blue-500:#f472b6;--blue-600:#ec4899;--blue-700:#be185d;--blue-800:#831843;--blue-900:#500724;
+              --green-500:#f472b6;--green-600:#ec4899;--yellow-500:#f472b6;--orange-500:#f472b6;--red-500:#f472b6;--purple-500:#f472b6;--violet-500:#f472b6;--indigo-500:#f472b6;--cyan-500:#f472b6;--teal-500:#f472b6;--emerald-500:#f472b6;--lime-500:#f472b6;--sky-500:#f472b6;--fuchsia-500:#f472b6;--rose-500:#f472b6;
+            }
+            [class*="bg-sky-"],[class*="bg-fuchsia-"],[class*="bg-lime-"] { background-color:rgba(244,114,182,.14) !important;color:#f9a8d4 !important; }
+            [class*="text-sky-"],[class*="text-fuchsia-"],[class*="text-lime-"] { color:#f9a8d4 !important; }
+            [class*="border-sky-"],[class*="border-fuchsia-"],[class*="border-lime-"] { border-color:rgba(244,114,182,.45) !important; }
+            [class*="from-blue-"],[class*="from-indigo-"],[class*="from-purple-"],[class*="from-violet-"],[class*="from-cyan-"],[class*="from-green-"],[class*="from-emerald-"],[class*="from-teal-"],[class*="from-yellow-"],[class*="from-orange-"],[class*="from-red-"],[class*="from-rose-"],[class*="from-sky-"],[class*="from-fuchsia-"],[class*="from-lime-"] { --tw-gradient-from:#ec4899 var(--tw-gradient-from-position) !important;--tw-gradient-to:rgba(236,72,153,0) var(--tw-gradient-to-position) !important; }
+            [class*="via-blue-"],[class*="via-indigo-"],[class*="via-purple-"],[class*="via-violet-"],[class*="via-cyan-"],[class*="via-green-"],[class*="via-emerald-"],[class*="via-teal-"],[class*="via-yellow-"],[class*="via-orange-"],[class*="via-red-"],[class*="via-rose-"] { --tw-gradient-via:#f472b6 var(--tw-gradient-via-position) !important; }
+            [class*="to-blue-"],[class*="to-indigo-"],[class*="to-purple-"],[class*="to-violet-"],[class*="to-cyan-"],[class*="to-green-"],[class*="to-emerald-"],[class*="to-teal-"],[class*="to-yellow-"],[class*="to-orange-"],[class*="to-red-"],[class*="to-rose-"],[class*="to-sky-"],[class*="to-fuchsia-"],[class*="to-lime-"] { --tw-gradient-to:#be185d var(--tw-gradient-to-position) !important; }
+            [style*="#3b82f6"],[style*="#2563eb"],[style*="#0d6efd"],[style*="rgb(59, 130, 246)"],[style*="rgb(37, 99, 235)"] { color:#f472b6 !important;border-color:#f472b6 !important;background-color:rgba(244,114,182,.14) !important; }
+            [style*="#22c55e"],[style*="#16a34a"],[style*="rgb(34, 197, 94)"],[style*="#eab308"],[style*="#f59e0b"],[style*="#f97316"],[style*="#ef4444"],[style*="#a855f7"],[style*="#8b5cf6"],[style*="#06b6d4"],[style*="#14b8a6"] { color:#f9a8d4 !important;border-color:rgba(244,114,182,.5) !important;background-color:rgba(244,114,182,.13) !important; }
+            svg [fill="#3b82f6"],svg [fill="#2563eb"],svg [fill="#22c55e"],svg [fill="#16a34a"],svg [fill="#eab308"],svg [fill="#f97316"],svg [fill="#ef4444"],svg [fill="#a855f7"],svg [fill="#8b5cf6"],svg [stroke="#3b82f6"],svg [stroke="#2563eb"],svg [stroke="#22c55e"],svg [stroke="#16a34a"],svg [stroke="#eab308"],svg [stroke="#f97316"],svg [stroke="#ef4444"],svg [stroke="#a855f7"],svg [stroke="#8b5cf6"] { fill:#f472b6 !important;stroke:#f472b6 !important; }
+            .owner-credit { color:#f472b6 !important;text-decoration:none;font-weight:700; }
+            .owner-credit:hover { color:#f9a8d4 !important; }
             /* XP WOBKOT keeps one fixed black/pink color scheme; language and layout settings remain available. */
             #themeWord, #colors { display:none !important; }
           </style>

@@ -1,6 +1,10 @@
 # XP WOBKOT — Credits & attribution
 
-XP WOBKOT is an independent distribution and integration maintained by **XPANGWAN**.
+XP WOBKOT is an independent project created, branded, integrated and maintained by **[XPANGWAN](https://github.com/XPANGWAN)**.
+
+## Project owner
+
+**XPANGWAN — Project creator & lead maintainer.** The XP WOBKOT name, original dashboard, project integration, design system, deployment setup and project documentation are maintained by XPANGWAN. This credit does not transfer ownership of third-party code, exploit research or payloads.
 
 ## XP project contribution
 
