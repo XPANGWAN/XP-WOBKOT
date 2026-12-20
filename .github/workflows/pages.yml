@@ -40,12 +40,12 @@ jobs:
           html = p.read_text(encoding="utf-8")
           # Enforce XPWOBKOT as the browser tab title even if upstream JavaScript changes it later.
           import re
-          html = re.sub(r"<title\\b[^>]*>.*?</title>", "<title>XPWOBKOT</title>", html, count=1, flags=re.I | re.S)
-          if not re.search(r"<title\\b", html, flags=re.I):
-              html = html.replace("</head>", "<title>XPWOBKOT</title>\\n</head>", 1)
+          html = re.sub(r"<title\b[^>]*>.*?</title>", "<title>XPWOBKOT</title>", html, count=1, flags=re.I | re.S)
+          if not re.search(r"<title\b", html, flags=re.I):
+              html = html.replace("</head>", "<title>XPWOBKOT</title>\n</head>", 1)
           for attr in ("og:title", "twitter:title"):
-              pattern = r'(<meta\\s+[^>]*property=["\\']' + re.escape(attr) + r'["\\'][^>]*content=["\\'])[^"\\']*(["\\'])'
-              html = re.sub(pattern, r"\\g<1>XPWOBKOT\\2", html, count=1, flags=re.I)
+              pattern = r'(<meta\s+[^>]*property=["\']' + re.escape(attr) + r'["\'][^>]*content=["\'])[^"\']*(["\'])'
+              html = re.sub(pattern, r"\g<1>XPWOBKOT\2", html, count=1, flags=re.I)
           title_guard = """<script id="xp-wobkot-tab-title">
           (function () {
             var wanted = "XPWOBKOT";
@@ -64,7 +64,7 @@ jobs:
           </script>
           """
           if 'id="xp-wobkot-tab-title"' not in html:
-              html = html.replace("</head>", title_guard + "\\n</head>", 1)
+              html = html.replace("</head>", title_guard + "\n</head>", 1)
           # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
           upstream_redirect = """        // redirect to http request
                   var goToHttps = localStorage.getItem("dontHTTPS") != "1";
