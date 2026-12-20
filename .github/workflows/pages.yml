@@ -32,7 +32,27 @@ jobs:
           mkdir -p dist
           cp -a vendor/webkitty/. dist/
           rm -f dist/CNAME
-          sed -i 's/<title>WebKitty<\/title>/<title>XP WOBKOT powered by WebKitty<\/title>/' dist/index.html
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("dist/index.html")
+          html = p.read_text(encoding="utf-8")
+          html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
+          html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
+          credits = """
+          <footer id="xp-wobkot-credits" style="position:relative;z-index:20;margin:2rem auto 1rem;padding:1rem 1.25rem;max-width:960px;text-align:center;background:rgba(10,14,22,.94);border:1px solid rgba(148,163,184,.22);border-radius:14px;color:#cbd5e1;font:14px/1.7 system-ui,sans-serif">
+            <div style="font-weight:800;letter-spacing:.08em;color:#fff">XP WOBKOT</div>
+            <div>Independent distribution &amp; integration by <a href="https://github.com/XPANGWAN" style="color:#93c5fd;text-decoration:none;font-weight:700">XPANGWAN</a></div>
+            <div>Powered by <a href="https://github.com/ArabPixel/WebKitty" style="color:#93c5fd;text-decoration:none">WebKitty — ArabPixel and contributors</a> · Wobkot by <a href="https://github.com/ufm42/wobkot" style="color:#93c5fd;text-decoration:none">ufm42</a></div>
+            <div style="font-size:12px;color:#94a3b8">Original developers’ credits, copyright notices and license terms remain with their respective projects. XPANGWAN claims no authorship of upstream exploit research or payloads.</div>
+            <div><a href="https://github.com/XPANGWAN/XP-WOBKOT/blob/main/UPSTREAM_NOTICES.md" style="color:#93c5fd;text-decoration:none">Credits &amp; licenses</a></div>
+          </footer>
+          """
+          if 'id="xp-wobkot-credits"' not in html:
+              if "</body>" not in html:
+                  raise SystemExit("WebKitty index.html has no closing body tag; refusing to publish without attribution.")
+              html = html.replace("</body>", credits + "\\n</body>", 1)
+          p.write_text(html, encoding="utf-8")
+          PY
       - name: Upload host
         uses: actions/upload-pages-artifact@v3
         with:
