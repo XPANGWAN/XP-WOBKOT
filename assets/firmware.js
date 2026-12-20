@@ -23,7 +23,7 @@
     const match = /PlayStation\s+(\d+)[/ ](\d+)\.([0-9a-f]{1,2})/i.exec(userAgent || "");
     if (!match) return null;
     const major = Number(match[2]);
-    const minor = Number.parseInt(match[3], 16);
+    const minor = Number.parseInt(match[3], 10);
     if (!Number.isInteger(major) || !Number.isInteger(minor)) return null;
     return {
       console: Number(match[1]), major, minor,
