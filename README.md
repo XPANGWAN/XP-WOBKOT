@@ -1,59 +1,61 @@
 # XP WOBKOT
 
-**XP WOBKOT** is an independent PS4 exploit-host project by **XPANGWAN**, built around the original [Wobkot](https://github.com/ufm42/wobkot) WebKit exploit.
+**XP WOBKOT** is an independent PS4 browser-host project maintained by **XPANGWAN**, built around the original [Wobkot](https://github.com/ufm42/wobkot) source.
 
-> **Development status: firmware routing foundation added; execution remains intentionally blocked.**
+> **Current state: foundation and source validation. Runtime launch is not enabled.**
 
-## Target scope
+## Project goal
 
-- Target console: **PlayStation 4 only**.
-- Documented upstream firmware range: **9.00–14.02**.
-- Firmware is detected from the PlayStation browser user-agent and resolved through an explicit range gate.
-- Unknown, malformed, non-PS4, and out-of-range firmware is rejected. The XP dashboard does not use a nearest-version fallback.
-- The original Wobkot PS4 runtime contains firmware-specific implementation data and uses its bundled Afterglow kernel stage. The dashboard does not independently prove every firmware revision works.
+Create a clean, maintainable PS4 host with a dedicated XP interface, preserved upstream runtime, accurate firmware identification, and transparent readiness checks. The target range requested for the project is **PS4 firmware 9.00–14.02**. A target range is not proof that every revision is supported or tested.
 
-## Current repository state
+## Repository structure
 
-| Component | Status |
+| Path | Responsibility |
 |---|---|
-| XP WOBKOT dashboard | Added |
-| Original Wobkot PS4 runtime | Vendored under `vendor/wobkot/` |
-| Firmware detection and range resolver | Added with automated tests |
-| Wobkot documented target range | 9.00–14.02 |
-| Required PS4 `src/ps4/payload.bin` | **Not supplied by upstream** |
-| XP dashboard execution | **Blocked** |
-| End-to-end hardware verification | Not performed |
+| `index.html`, `assets/` | XP dashboard and presentation only |
+| `vendor/wobkot/` | Unmodified upstream Wobkot source and its own license notice |
+| `assets/firmware.js` | Browser firmware parsing and conservative range classification |
+| `tests/` | Static contract and firmware tests; not exploit simulation |
+| `docs/` | Architecture, provenance, firmware notes, and validation records |
+| `.github/workflows/` | Automated repository checks and Pages publishing |
 
-The original Wobkot README declares PS4 firmware 9.00–14.02 and requires a PS4 `payload.bin` in `src/ps4/`. The upstream repository does not include it. XP WOBKOT also keeps the separate Afterglow web-host firmware list informational only; that project is not the same source distribution as Wobkot's bundled PS4 module. See [docs/FIRMWARE_MATRIX.md](docs/FIRMWARE_MATRIX.md) for the distinction. Until a payload with verified provenance, compatibility, and licensing is available, XP WOBKOT will not launch the chain or display a jailbreak action.
+The XP dashboard and the upstream runtime are intentionally separate. The upstream runner must not be silently rewritten or mixed into dashboard scripts. Any future connection requires an explicit runtime boundary, asset-path validation, complete source provenance, and real-device verification.
 
-## Firmware handling
+## Current readiness
 
-`assets/firmware.js` provides a testable firmware strategy layer. It identifies the documented PS4 target range and the Wobkot source engine, while returning `canLaunch: false` because the required payload and hardware verification are still outstanding. This is a source-range classification, not a claim of tested support.
+- Dashboard: available.
+- Wobkot source: preserved under `vendor/wobkot/`.
+- Firmware identification: implemented as a source-range check.
+- Requested target scope: 9.00–14.02.
+- Upstream-required PS4 `src/ps4/payload.bin`: not included in the upstream tracked source.
+- XP launch state: disabled.
+- Hardware verification by XP: not performed.
 
-## Hosting
+The upstream README instructs users to supply a PS4 payload file. The dashboard therefore does not claim a successful launch or expose a fake jailbreak button. A file's mere presence would not prove its origin, firmware match, redistribution rights, or safe operation.
 
-The dashboard is a static site and can be published over HTTPS with GitHub Pages. The vendored original runner is kept at `vendor/wobkot/index.html` for source preservation and review; it is not linked as a launch button because the required payload is absent.
+## Development rules
 
-## Sources
+1. Keep the upstream Wobkot tree and its MIT notice intact.
+2. Keep XP-authored files under the XP project license described in `LICENSE`; third-party files retain their own terms.
+3. Never infer compatibility for an unlisted firmware from a nearby version.
+4. Never substitute a payload or binary from another firmware or project without verifying provenance, exact license, and compatibility.
+5. Treat automated checks as repository checks, not proof of PS4 exploit success.
+6. Keep changes scoped; do not add unrelated features or remove the existing backup history.
 
-- [Wobkot by ufm42](https://github.com/ufm42/wobkot) — primary exploit source; MIT license.
-- [Afterglow for PS4](https://github.com/Vaisah/ps4-14-afterglow) — technical reference only; its separate license and provenance must be reviewed before reusing files.
-- [WebKitty by ArabPixel](https://github.com/ArabPixel/WebKitty) — feature and compatibility reference only; no WebKitty source is copied into this project.
+## Documentation
 
-## Validation
-
-GitHub Actions checks the dashboard JavaScript, tests firmware parsing and range rejection, parses the vendored JavaScript files, and verifies required Wobkot source files. These checks validate repository integrity only; they do not simulate a PS4 or prove exploit success.
-
-## Credits and licensing
-
-The vendored Wobkot files retain the upstream MIT license in `vendor/wobkot/LICENSE.txt`. XP WOBKOT does not claim authorship of Wobkot or the underlying exploit research. See [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md), the detailed [third-party license inventory](docs/THIRD_PARTY_LICENSES.md), and the [upstream synchronization record](docs/UPSTREAM_SYNC.md).
-
-**XP WOBKOT is an independent community project and is not affiliated with or endorsed by Sony.**
-
-
-## Technical audits
-
-- [Runtime integration audit](docs/RUNTIME_INTEGRATION_AUDIT.md)
-- [External Wobkot + Afterglow reference audit](docs/REFERENCE_HOST_AUDIT.md)
+- [Project structure and rebuild plan](docs/PROJECT_STRUCTURE.md)
 - [Firmware compatibility matrix](docs/FIRMWARE_MATRIX.md)
-- [Third-party licenses](docs/THIRD_PARTY_LICENSES.md)
+- [Runtime integration audit](docs/RUNTIME_INTEGRATION_AUDIT.md)
+- [Reference host audit](docs/REFERENCE_HOST_AUDIT.md)
+- [Third-party license inventory](docs/THIRD_PARTY_LICENSES.md)
+- [Upstream notices](UPSTREAM_NOTICES.md)
+- [Upstream synchronization record](docs/UPSTREAM_SYNC.md)
+
+## Publishing
+
+The dashboard is a static GitHub Pages site. Publishing the dashboard does not mean the exploit runtime is connected or operational.
+
+## Credits
+
+Wobkot is by its upstream authors at [ufm42/wobkot](https://github.com/ufm42/wobkot). XPANGWAN does not claim authorship of Wobkot or its exploit research. This independent project is not affiliated with or endorsed by Sony.
