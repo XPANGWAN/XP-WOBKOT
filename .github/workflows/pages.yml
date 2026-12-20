@@ -68,7 +68,7 @@ jobs:
           if 'id="xp-wobkot-black-pink"' not in html:
               if "</head>" not in html:
                   raise SystemExit("WebKitty index.html has no closing head tag; refusing to publish the theme.")
-              html = html.replace("</head>", pink_theme + "\\n</head>", 1)
+              html = html.replace("</head>", pink_theme + "\n</head>", 1)
           credits = """
           <footer id="xp-wobkot-credits" style="position:relative;z-index:20;margin:2rem auto 1rem;padding:1rem 1.25rem;max-width:960px;text-align:center;background:#100b12;border:1px solid rgba(244,114,182,.3);border-radius:14px;color:#e9dce7;font:14px/1.7 system-ui,sans-serif">
             <div style="font-weight:800;letter-spacing:.08em;color:#fff">XP WOBKOT</div>
