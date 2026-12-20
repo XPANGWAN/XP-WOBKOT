@@ -24,7 +24,7 @@
 | XP dashboard execution | **Blocked** |
 | End-to-end hardware verification | Not performed |
 
-The original Wobkot README requires a PS4 `payload.bin` in `src/ps4/`. The upstream repository does not include it. Until a payload with verified provenance, compatibility, and licensing is available, XP WOBKOT will not launch the chain or display a jailbreak action.
+The original Wobkot README declares PS4 firmware 9.00–14.02 and requires a PS4 `payload.bin` in `src/ps4/`. The upstream repository does not include it. XP WOBKOT also keeps the separate Afterglow web-host firmware list informational only; that project is not the same source distribution as Wobkot's bundled PS4 module. See [docs/FIRMWARE_MATRIX.md](docs/FIRMWARE_MATRIX.md) for the distinction. Until a payload with verified provenance, compatibility, and licensing is available, XP WOBKOT will not launch the chain or display a jailbreak action.
 
 ## Firmware handling
 
