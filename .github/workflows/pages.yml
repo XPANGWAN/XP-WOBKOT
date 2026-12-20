@@ -38,7 +38,7 @@ jobs:
           html = p.read_text(encoding="utf-8")
           html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
           html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
-          html = html.replace(/var savedColor = localStorage\\.getItem\\('color'\\) \\|\\| "default";/, 'var savedColor = "default"; localStorage.setItem("color", "default");')
+          html = html.replace("var savedColor = localStorage.getItem('color') || \"default\";", "var savedColor = \"default\"; localStorage.setItem(\"color\", \"default\");", 1)
           html = html.replace('title="Theme Customization"', 'title="Language &amp; Layout"')
           pink_theme = """
           <style id="xp-wobkot-black-pink">
