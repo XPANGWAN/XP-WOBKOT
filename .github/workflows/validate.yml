@@ -15,15 +15,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Check dashboard JavaScript
+      - name: Check XP dashboard JavaScript
         run: node --check assets/app.js
-      - name: Verify project files
+      - name: Parse vendored Wobkot JavaScript
+        run: |
+          find vendor/wobkot/src -type f -name '*.js' -print0 | while IFS= read -r -d '' file; do
+            node --check "$file"
+          done
+      - name: Verify original Wobkot PS4 runtime
         run: |
           test -s index.html
           test -s assets/style.css
           test -s assets/app.js
           test -s vendor/wobkot/index.html
+          test -s vendor/wobkot/README.md
           test -s vendor/wobkot/src/main.js
+          test -s vendor/wobkot/src/misc.js
+          test -s vendor/wobkot/src/userland.js
+          test -s vendor/wobkot/src/kernel.js
+          test -s vendor/wobkot/src/lapse.js
+          test -s vendor/wobkot/src/thread.js
+          test -s vendor/wobkot/src/worker.js
           test -s vendor/wobkot/src/ps4/impl.js
           test -s vendor/wobkot/src/ps4/afterglow.js
           test -s vendor/wobkot/LICENSE.txt
