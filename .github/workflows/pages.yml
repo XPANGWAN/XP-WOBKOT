@@ -224,6 +224,35 @@ jobs:
           if 'id="xp-wobkot-fw1404"' not in html:
               html = html.replace("</body>", note + "\n</body>", 1)
           p.write_text(html, encoding="utf-8")
+
+          # The actual caching screen is a separate cache.html page, not the Update Cache button.
+          cache_page = Path("dist/cache.html")
+          if not cache_page.exists():
+              raise SystemExit("WebKitty cache.html is missing; refusing to publish without XP CACHE page branding.")
+          cache_html = cache_page.read_text(encoding="utf-8")
+          cache_html = cache_html.replace("<title>WebKitty - Caching</title>", "<title>XP CACHE — XP WOBKOT</title>", 1)
+          cache_html = cache_html.replace("Caching WebKitty", "XP CACHE", 1)
+          cache_html = cache_html.replace("Firmware-Based Caching System", "XP WOBKOT · Firmware Cache System", 1)
+          cache_theme = """
+          <style id="xp-cache-page-theme">
+            :root { color-scheme:dark; --xp-cache-pink:#f472b6; --xp-cache-pink-strong:#ec4899; --xp-cache-panel:#151019; }
+            html, body, body.bg-gray-900, .mainContainer { background:#08070b !important; color:#f8f4f8 !important; }
+            .cache-screen { background:transparent !important; }
+            .cache-title { color:var(--xp-cache-pink) !important; font-size:clamp(1.8rem,5vw,2.5rem) !important; font-weight:800 !important; letter-spacing:.06em; text-shadow:0 0 24px rgba(236,72,153,.22); }
+            .cache-subtitle { color:#e8d5e2 !important; }
+            .progress-bar-wrap { background:#241a27 !important; border:1px solid #513149 !important; box-shadow:0 0 18px rgba(236,72,153,.08); }
+            .progress-bar-fill { background:linear-gradient(90deg,#be185d,#ec4899,#f9a8d4) !important; box-shadow:0 0 12px rgba(236,72,153,.4); }
+            #fwElement, .absolute.bottom-10 { color:#c9bdc8 !important; }
+            #cacheFrame { display:none !important; }
+            ::selection { background:rgba(236,72,153,.35); color:#fff; }
+          </style>
+          """
+          if 'id="xp-cache-page-theme"' not in cache_html:
+              if "</head>" not in cache_html:
+                  raise SystemExit("cache.html has no closing head tag; refusing to publish XP CACHE theme.")
+              cache_html = cache_html.replace("</head>", cache_theme + "\\n</head>", 1)
+          cache_page.write_text(cache_html, encoding="utf-8")
+
           PY
       - name: Upload host
         uses: actions/upload-pages-artifact@v3
