@@ -49,3 +49,11 @@ GitHub Actions checks the dashboard JavaScript, tests firmware parsing and range
 The vendored Wobkot files retain the upstream MIT license in `vendor/wobkot/LICENSE.txt`. XP WOBKOT does not claim authorship of Wobkot or the underlying exploit research. See [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md), the detailed [third-party license inventory](docs/THIRD_PARTY_LICENSES.md), and the [upstream synchronization record](docs/UPSTREAM_SYNC.md).
 
 **XP WOBKOT is an independent community project and is not affiliated with or endorsed by Sony.**
+
+
+## Technical audits
+
+- [Runtime integration audit](docs/RUNTIME_INTEGRATION_AUDIT.md)
+- [External Wobkot + Afterglow reference audit](docs/REFERENCE_HOST_AUDIT.md)
+- [Firmware compatibility matrix](docs/FIRMWARE_MATRIX.md)
+- [Third-party licenses](docs/THIRD_PARTY_LICENSES.md)
