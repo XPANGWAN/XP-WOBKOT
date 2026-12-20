@@ -38,6 +38,8 @@ jobs:
           html = p.read_text(encoding="utf-8")
           html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
           html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
+          html = html.replace(/var savedColor = localStorage\\.getItem\\('color'\\) \\|\\| "default";/, 'var savedColor = "default"; localStorage.setItem("color", "default");')
+          html = html.replace('title="Theme Customization"', 'title="Language &amp; Layout"')
           pink_theme = """
           <style id="xp-wobkot-black-pink">
             :root { color-scheme: dark; --xp-pink: #f472b6; --xp-pink-strong: #ec4899; --xp-pink-deep: #be185d; }
@@ -101,6 +103,8 @@ jobs:
             [aria-pressed="true"], [aria-current="true"], .active, .selected { outline-color:var(--xp-pink) !important; }
             :disabled { opacity:.55; }
             @media (max-width: 640px) { #initial-screen { padding-left: 14px !important; padding-right: 14px !important; } }
+            /* XP WOBKOT keeps one fixed black/pink color scheme; language and layout settings remain available. */
+            #themeWord, #colors { display:none !important; }
           </style>
           """
           if 'id="xp-wobkot-black-pink"' not in html:
