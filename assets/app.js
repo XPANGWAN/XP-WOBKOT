@@ -15,5 +15,5 @@ let payloadAvailability="checking";
 function renderPayloadStatus(){const node=$("payloadRuntime");if(!node)return;node.textContent=payloadAvailability==="missing"?T[lang].payloadCheckMissing:payloadAvailability==="error"?T[lang].payloadCheckFailed:payloadAvailability==="available"?"Found; execution remains disabled pending hardware verification.":"Checking…";}
 async function checkPayload(){payloadAvailability=await check("vendor/wobkot/src/ps4/payload.bin");renderPayloadStatus();}
 async function runDiagnostics(){paths.forEach(p=>delete results[p]);render();await Promise.all(paths.map(async p=>{results[p]=await check(p);if(p.endsWith("payload.bin")){payloadAvailability=results[p];renderPayloadStatus();}render();}));}
-$("recheckDiagnostics").addEventListener("click",runDiagnostics);setLanguage("ar");checkPayload();runDiagnostics();
+$("recheckDiagnostics").addEventListener("click",runDiagnostics);setLanguage("ar");runDiagnostics();
 })();
