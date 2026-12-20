@@ -1,0 +1,3 @@
+[submodule "vendor/webkitty"]
+	path = vendor/webkitty
+	url = https://github.com/ArabPixel/WebKitty.git
