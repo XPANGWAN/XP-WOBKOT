@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
           p = Path("dist/index.html")
           html = p.read_text(encoding="utf-8")
-          html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
+          html = html.replace("<title>WebKitty</title>", "<title>XPWOBKOT</title>", 1)
           # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
           upstream_redirect = """        // redirect to http request
                   var goToHttps = localStorage.getItem("dontHTTPS") != "1";
