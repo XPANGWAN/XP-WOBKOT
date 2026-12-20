@@ -65,6 +65,18 @@ jobs:
           """
           if 'id="xp-wobkot-tab-title"' not in html:
               html = html.replace("</head>", title_guard + "\n</head>", 1)
+          # The upstream language loader sets document.title from projectName after startup.
+          # Patch that source variable so the tab title remains XPWOBKOT.
+          initial_js = Path("dist/includes/js/initial.js")
+          if initial_js.exists():
+              js = initial_js.read_text(encoding="utf-8")
+              js = js.replace('var projectName = "WebKitty";', 'var projectName = "XPWOBKOT";')
+              if 'var projectName = "WebKitty";' in js:
+                  raise SystemExit("Could not patch WebKitty projectName in initial.js")
+              initial_js.write_text(js, encoding="utf-8")
+          else:
+              raise SystemExit("Expected upstream includes/js/initial.js was not found.")
+
           # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
           upstream_redirect = """        // redirect to http request
                   var goToHttps = localStorage.getItem("dontHTTPS") != "1";
