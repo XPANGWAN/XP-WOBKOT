@@ -1,61 +1,43 @@
 # XP WOBKOT
 
-**XP WOBKOT** is an independent PS4 browser-host project maintained by **XPANGWAN**, built around the original [Wobkot](https://github.com/ufm42/wobkot) source.
+**XP WOBKOT** is an independent PS4 host project maintained by **XPANGWAN**.
 
-> **Current state: foundation and source validation. Runtime launch is not enabled.**
+## Ready host
 
-## Project goal
+The full host is supplied by the pinned [ArabPixel/WebKitty](https://github.com/ArabPixel/WebKitty) upstream project, included as a Git submodule at `vendor/webkitty/`.
 
-Create a clean, maintainable PS4 host with a dedicated XP interface, preserved upstream runtime, accurate firmware identification, and transparent readiness checks. The target range requested for the project is **PS4 firmware 9.00–14.02**. A target range is not proof that every revision is supported or tested.
+- Upstream version: pinned commit `2d6d92a2e4d67b3ec81c4ae82205bc2bf7b7cdaf`.
+- Upstream license: **AGPL-3.0**. Its license and copyright notices remain with the upstream source.
+- The upstream compatibility table documents Wobkot (Slopkit) + Afterglow for PS4 firmware **9.00–14.02**.
+- XP WOBKOT does not claim authorship of the upstream exploit code, payloads, or research.
+- The Pages workflow checks out the submodule and publishes that host. The upstream CNAME is removed so it cannot take over this project's Pages domain.
 
-## Repository structure
+## Open the host
 
-| Path | Responsibility |
+GitHub Pages: https://xpangwan.github.io/XP-WOBKOT/
+
+The upstream host may offer to redirect PS4 browsers to its HTTP host for compatibility with local payload-loader workflows. That redirect is controlled by the upstream host. Do not treat a successful page load as proof that jailbreak succeeded; the result must be confirmed on the console.
+
+## Repository contents
+
+| Path | Purpose |
 |---|---|
-| `index.html`, `assets/` | XP dashboard and presentation only |
-| `vendor/wobkot/` | Unmodified upstream Wobkot source and its own license notice |
-| `assets/firmware.js` | Browser firmware parsing and conservative range classification |
-| `tests/` | Static contract and firmware tests; not exploit simulation |
-| `docs/` | Architecture, provenance, firmware notes, and validation records |
-| `.github/workflows/` | Automated repository checks and Pages publishing |
+| `vendor/webkitty/` | Complete pinned upstream WebKitty host (submodule) |
+| `vendor/wobkot/` | Original Wobkot source retained for provenance and comparison |
+| `assets/`, `index.html` | XP dashboard source retained in the repository |
+| `docs/` | Compatibility, licensing, and integration notes |
+| `.github/workflows/` | Validation and Pages deployment |
 
-The XP dashboard and the upstream runtime are intentionally separate. The upstream runner must not be silently rewritten or mixed into dashboard scripts. Any future connection requires an explicit runtime boundary, asset-path validation, complete source provenance, and real-device verification.
+## Licensing
 
-## Current readiness
+The top-level `LICENSE` applies only to original XP-authored files where stated. WebKitty remains under **AGPL-3.0** in its own submodule, and Wobkot retains its upstream **MIT** notice. Payloads and other third-party components keep their own licenses and attributions. See [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md).
 
-- Dashboard: available.
-- Wobkot source: preserved under `vendor/wobkot/`.
-- Firmware identification: implemented as a source-range check.
-- Requested target scope: 9.00–14.02.
-- Upstream-required PS4 `src/ps4/payload.bin`: not included in the upstream tracked source.
-- XP launch state: disabled.
-- Hardware verification by XP: not performed.
+## Important limitations
 
-The upstream README instructs users to supply a PS4 payload file. The dashboard therefore does not claim a successful launch or expose a fake jailbreak button. A file's mere presence would not prove its origin, firmware match, redistribution rights, or safe operation.
-
-## Development rules
-
-1. Keep the upstream Wobkot tree and its MIT notice intact.
-2. Keep XP-authored files under the XP project license described in `LICENSE`; third-party files retain their own terms.
-3. Never infer compatibility for an unlisted firmware from a nearby version.
-4. Never substitute a payload or binary from another firmware or project without verifying provenance, exact license, and compatibility.
-5. Treat automated checks as repository checks, not proof of PS4 exploit success.
-6. Keep changes scoped; do not add unrelated features or remove the existing backup history.
-
-## Documentation
-
-- [Project structure and rebuild plan](docs/PROJECT_STRUCTURE.md)
-- [Firmware compatibility matrix](docs/FIRMWARE_MATRIX.md)
-- [Runtime integration audit](docs/RUNTIME_INTEGRATION_AUDIT.md)
-- [Reference host audit](docs/REFERENCE_HOST_AUDIT.md)
-- [Third-party license inventory](docs/THIRD_PARTY_LICENSES.md)
-- [Upstream notices](UPSTREAM_NOTICES.md)
-- [Upstream synchronization record](docs/UPSTREAM_SYNC.md)
-
-## Publishing
-
-The dashboard is a static GitHub Pages site. Publishing the dashboard does not mean the exploit runtime is connected or operational.
+- Firmware compatibility claims are attributed to the upstream WebKitty project; XPANGWAN has not independently hardware-tested every firmware in the range.
+- Console state, firmware revision, browser behavior, and the selected HEN/payload matter. No website can guarantee a successful jailbreak on every console.
+- Keep the console on the firmware you intend to use; do not update it merely to test this host.
 
 ## Credits
 
-Wobkot is by its upstream authors at [ufm42/wobkot](https://github.com/ufm42/wobkot). XPANGWAN does not claim authorship of Wobkot or its exploit research. This independent project is not affiliated with or endorsed by Sony.
+Thanks to ArabPixel, ufm42, and all researchers and contributors credited by the upstream projects. XP WOBKOT is an independent distribution and is not affiliated with or endorsed by Sony.
