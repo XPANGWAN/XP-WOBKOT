@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "git submodule update --init --recursive && bash scripts/build-vercel.sh",
+  "outputDirectory": "dist",
+  "framework": null,
+  "cleanUrls": false
+}
