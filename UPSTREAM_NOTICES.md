@@ -23,3 +23,8 @@ The PS4 Wobkot source tree includes its own `src/ps4/afterglow.js` stage. XP WOB
 ## Important
 
 A license on one repository does not automatically relicense code from a separate upstream dependency. Before adding any further exploit, payload, or kernel-stage files, verify the exact source, copyright, and license of those files and preserve all required notices.
+
+
+## Separate Afterglow web-host reference
+
+The project https://github.com/odiecay/pwn is used as a documentation and architecture reference only. Its Afterglow web-host folder is a separate distribution with AGPL-3.0-or-later components and additional raw13g/slopkit provenance and licensing caveats. XP WOBKOT does not copy its standalone exploit files, patch sets, or payload binaries. See `docs/FIRMWARE_MATRIX.md`.
