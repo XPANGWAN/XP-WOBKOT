@@ -27,7 +27,12 @@ test("records exact versions listed by the separate Afterglow web reference", ()
 });
 test("rejects out-of-range versions and non-PS4 consoles", () => {
   assert.equal(firmware.resolve(4, {major:8,minor:3}).supportedRange, false);
-  assert.equal(firmware.resolve(4, {major:14,minor:4}).supportedRange, false);
+  const route1404 = firmware.resolve(4, {major:14,minor:4});
+  assert.equal(route1404.supportedRange, true);
+  assert.equal(route1404.canLaunch, false);
+  assert.equal(route1404.engine, "1404hen-separate");
+  assert.equal(route1404.reason, "separate-upstream-host-required");
+  assert.equal(firmware.resolve(4, {major:14,minor:5}).supportedRange, false);
   assert.equal(firmware.resolve(5, {major:9,minor:0}).supportedRange, false);
   assert.equal(firmware.resolve(4, null).supportedRange, false);
 });
