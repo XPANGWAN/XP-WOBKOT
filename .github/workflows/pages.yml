@@ -53,20 +53,13 @@ jobs:
                           localStorage.setItem("dontHTTPS", "1");
                       }
                   }"""
-          replacement = """        // XP WOBKOT is hosted on GitHub Pages. Do not redirect to the upstream demo host.
-                  var goToHttps = localStorage.getItem("dontHTTPS") != "1";
-                  var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
-                  var isLocalServer = /^(127\\.|192\\.168\\.|10\\.|172\\.(1[6-9]|2[0-9]|3[0-1])\\.)/.test(window.location.hostname);
-                  var isCurrentHTTPS = window.location.protocol === 'https:';
-                  if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-                      window.abortLoading = true;
-                      console.warn("HTTPS host detected. Use a compatible local payload loader when required.");
-                  }"""
+          replacement = """        // XP WOBKOT is hosted on GitHub Pages; keep users on this host.
+                  // The upstream demo redirect is intentionally disabled.
+          """
           if upstream_redirect not in html:
               raise SystemExit("Expected upstream redirect block not found; refusing to publish an unpatched host.")
           html = html.replace(upstream_redirect, replacement, 1)
           html = html.replace("http://webkitty.arabpixel.net", "https://xpangwan.github.io/XP-WOBKOT")
-          html = html.replace("https://xpangwan.github.io/XP-WOBKOT", "https://xpangwan.github.io/XP-WOBKOT", 1)
           if "webkitty.arabpixel.net" in html:
               raise SystemExit("Upstream WebKitty hostname remains in published homepage.")
           html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
