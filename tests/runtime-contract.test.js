@@ -44,10 +44,10 @@ test("vendored worker keeps its PS4-relative import contract", () => {
   const ps4 = read("vendor/wobkot/src/ps4/impl.js");
   const afterglow = read("vendor/wobkot/src/ps4/afterglow.js");
 
-  assert.match(worker, /importScripts\('misc\\.js'\)/);
-  assert.match(worker, /importScripts\('ps4\\/impl\\.js'\)/);
-  assert.match(worker, /importScripts\('userland\\.js'\)/);
-  assert.doesNotMatch(worker, /importScripts\('\/(?:src|assets)\//);
+  assert.ok(worker.includes("importScripts('misc.js')"));
+  assert.ok(worker.includes("importScripts('ps4/impl.js')"));
+  assert.ok(worker.includes("importScripts('userland.js')"));
+  assert.equal(/importScripts\('\/(?:src|assets)\//.test(worker), false);
   assert.match(ps4, /load_script\('src\/ps4\/afterglow\.js'\)/);
   assert.match(ps4, /load_file\('src\/ps4\/payload\.bin'\)/);
   assert.match(afterglow, /async function exploit_main\(/);
