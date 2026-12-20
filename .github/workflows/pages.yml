@@ -33,11 +33,42 @@ jobs:
           cp -a index.html assets vendor/wobkot dist/xp-dashboard/
           cp -a vendor/webkitty/. dist/
           rm -f dist/CNAME
+          test ! -e dist/CNAME
           python3 - <<'PY'
           from pathlib import Path
           p = Path("dist/index.html")
           html = p.read_text(encoding="utf-8")
           html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
+          # Keep the upstream HTTPS warning, but never redirect users to the upstream author's host.
+          upstream_redirect = """        // redirect to http request
+                  var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+                  var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+                  var isLocalServer = /^(127\\.|192\\.168\\.|10\\.|172\\.(1[6-9]|2[0-9]|3[0-1])\\.)/.test(window.location.hostname);
+                  var isCurrentHTTPS = window.location.protocol === 'https:';
+                  if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+                      if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                          window.abortLoading = true;
+                          window.location.href = "http://webkitty.arabpixel.net";
+                      } else {
+                          localStorage.setItem("dontHTTPS", "1");
+                      }
+                  }"""
+          replacement = """        // XP WOBKOT is hosted on GitHub Pages. Do not redirect to the upstream demo host.
+                  var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+                  var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+                  var isLocalServer = /^(127\\.|192\\.168\\.|10\\.|172\\.(1[6-9]|2[0-9]|3[0-1])\\.)/.test(window.location.hostname);
+                  var isCurrentHTTPS = window.location.protocol === 'https:';
+                  if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+                      window.abortLoading = true;
+                      console.warn("HTTPS host detected. Use a compatible local payload loader when required.");
+                  }"""
+          if upstream_redirect not in html:
+              raise SystemExit("Expected upstream redirect block not found; refusing to publish an unpatched host.")
+          html = html.replace(upstream_redirect, replacement, 1)
+          html = html.replace("http://webkitty.arabpixel.net", "https://xpangwan.github.io/XP-WOBKOT")
+          html = html.replace("https://xpangwan.github.io/XP-WOBKOT", "https://xpangwan.github.io/XP-WOBKOT", 1)
+          if "webkitty.arabpixel.net" in html:
+              raise SystemExit("Upstream WebKitty hostname remains in published homepage.")
           html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
           html = html.replace("var savedColor = localStorage.getItem('color') || \"default\";", "var savedColor = \"default\"; localStorage.setItem(\"color\", \"default\");", 1)
           html = html.replace('title="Theme Customization"', 'title="Language &amp; Layout"')
