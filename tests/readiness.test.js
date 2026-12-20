@@ -32,3 +32,24 @@ test("firmware routing never enables launch for any in-range firmware", () => {
     }
   }
 });
+
+
+test("dashboard provides a non-executing static hosting diagnostic for every upstream runtime asset", () => {
+  const html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(__dirname, "..", "assets", "app.js"), "utf8");
+  for (const id of ["diagnosticsList", "diagnosticsSummary", "recheckDiagnostics"]) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  for (const file of [
+    "vendor/wobkot/index.html",
+    "vendor/wobkot/src/main.js",
+    "vendor/wobkot/src/worker.js",
+    "vendor/wobkot/src/ps4/impl.js",
+    "vendor/wobkot/src/ps4/afterglow.js",
+    "vendor/wobkot/src/ps4/payload.bin"
+  ]) assert.ok(app.includes(file), file);
+  assert.match(app, /method:"HEAD"/);
+  assert.match(app, /method:"GET"/);
+  assert.match(app, /runDiagnostics/);
+  assert.doesNotMatch(app, /vendor\/wobkot\/src\/main\.js[\s\S]{0,80}createElement\(["']script["']\)/);
+});
