@@ -2,28 +2,21 @@
 
 XP WOBKOT is an independent distribution and integration maintained by **XPANGWAN**.
 
-## Project identity and original work
+## XP project contribution
 
-- **Project name:** XP WOBKOT
-- **Maintainer / distribution:** [XPANGWAN](https://github.com/XPANGWAN)
-- **Repository:** [XPANGWAN/XP-WOBKOT](https://github.com/XPANGWAN/XP-WOBKOT)
-- XPANGWAN's contribution is the independent project setup, integration, deployment configuration, documentation, and project branding in this repository.
-- XPANGWAN does not claim authorship of upstream exploit implementations, security research, payloads, or third-party assets.
+- Maintainer and distribution: [XPANGWAN](https://github.com/XPANGWAN)
+- Repository: [XPANGWAN/XP-WOBKOT](https://github.com/XPANGWAN/XP-WOBKOT)
+- XPANGWAN's contribution is the independent project setup, dashboard, integration, deployment configuration, documentation and branding.
+- XPANGWAN does not claim authorship of upstream exploit implementations, security research, payloads or third-party assets.
 
 ## Upstream projects and developers
 
-- **WebKitty:** [ArabPixel/WebKitty](https://github.com/ArabPixel/WebKitty) — the pinned host distribution used by this project. Credit remains with ArabPixel and all contributors/researchers credited in the upstream repository.
-- **Wobkot:** [ufm42/wobkot](https://github.com/ufm42/wobkot) — original Wobkot source retained in this repository; its upstream MIT notice remains intact.
-- WebKitty is pinned to commit `2d6d92a2e4d67b3ec81c4ae82205bc2bf7b7cdaf`.
+- **WebKitty:** [ArabPixel/WebKitty](https://github.com/ArabPixel/WebKitty) — pinned host distribution; credit remains with ArabPixel and all contributors/researchers credited upstream.
+- **Wobkot:** [ufm42/wobkot](https://github.com/ufm42/wobkot) — original Wobkot source; its upstream MIT notice remains intact.
+- **14.04 HEN:** [saudid0s/1404hen](https://github.com/saudid0s/1404hen) — separate firmware 14.04 project by SaudiDos. Its repository lists additional credits including Mansour, SiSTR0, GoldHEN and Scene-Collective/ps4-hen.
 
 ## Copyright and licenses
 
-- Copyright and license notices belonging to upstream authors remain in their original files and repositories.
-- WebKitty is distributed under **AGPL-3.0**.
-- Wobkot retains its upstream **MIT** license.
-- Other payloads, binaries, libraries, and assets retain their own authorship, copyright, and license terms.
-- The top-level XP license applies only to original XP-authored files where stated; it does not replace or override third-party licenses.
+WebKitty remains AGPL-3.0; Wobkot retains its upstream MIT license. 1404hen's code and binaries are not copied into XP WOBKOT by this update; follow its own repository for license terms and notices before any redistribution or future integration. All other payloads, binaries, libraries and assets retain their own authorship and license terms.
 
-For the detailed component inventory, see [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md).
-
-XP WOBKOT is not affiliated with, endorsed by, or sponsored by Sony Interactive Entertainment.
+See [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md). XP WOBKOT is not affiliated with, endorsed by or sponsored by Sony Interactive Entertainment.

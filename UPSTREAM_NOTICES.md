@@ -1,24 +1,20 @@
 # Upstream notices
 
 ## WebKitty
-
 - Project: https://github.com/ArabPixel/WebKitty
 - Included at: `vendor/webkitty/` (Git submodule)
-- Pinned upstream commit: `2d6d92a2e4d67b3ec81c4ae82205bc2bf7b7cdaf`
-- License: AGPL-3.0
-- The upstream LICENSE, credits, and copyright notices are retained in the submodule.
-- The Pages workflow copies the submodule into the deployment artifact, removes the upstream CNAME so it cannot claim the XP Pages domain, and changes only the HTML document title to identify the XP distribution. The deployment workflow is part of the corresponding source.
+- Pinned commit: `2d6d92a2e4d67b3ec81c4ae82205bc2bf7b7cdaf`
+- License: AGPL-3.0; upstream LICENSE, credits and copyright notices remain in the submodule.
 
 ## Wobkot
-
 - Project: https://github.com/ufm42/wobkot
-- Retained location: `vendor/wobkot/`
-- License supplied by upstream: MIT
-- The original MIT notice remains at `vendor/wobkot/LICENSE.txt`.
-- Wobkot's own README credits the researchers and projects on which its implementation builds.
+- Retained at: `vendor/wobkot/`
+- License: MIT; original notice remains at `vendor/wobkot/LICENSE.txt`.
 
-## License boundaries
+## Separate 14.04 project
+- Project: https://github.com/saudid0s/1404hen
+- Purpose: separate PS4 firmware 14.04 HEN project, not part of Wobkot.
+- No exploit source, payload or binary from this project is copied into XP WOBKOT by this update.
+- Consult its repository for current license, authorship notices, requirements and model compatibility before future integration.
 
-The top-level XP license does not replace the AGPL-3.0 terms for WebKitty or the MIT terms for Wobkot. Payloads and other third-party files retain their individual notices and terms. See [docs/THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md).
-
-XPANGWAN does not claim authorship of WebKitty, Wobkot, their exploit research, or their payloads. This independent project is not affiliated with or endorsed by Sony.
+The top-level XP license does not replace third-party licenses. XPANGWAN does not claim authorship of WebKitty, Wobkot, 1404hen, their exploit research or payloads. XP WOBKOT is not affiliated with or endorsed by Sony.
