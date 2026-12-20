@@ -37,3 +37,18 @@ test("GitHub Pages project path is not bypassed by root-absolute runner assets",
   assert.doesNotMatch(html, /(?:src|href)="\/(?:src|assets)\//);
   assert.doesNotMatch(main, /load_(?:script|file)\('\/(?:src|assets)\//);
 });
+
+
+test("vendored worker keeps its PS4-relative import contract", () => {
+  const worker = read("vendor/wobkot/src/worker.js");
+  const ps4 = read("vendor/wobkot/src/ps4/impl.js");
+  const afterglow = read("vendor/wobkot/src/ps4/afterglow.js");
+
+  assert.match(worker, /importScripts\('misc\\.js'\)/);
+  assert.match(worker, /importScripts\('ps4\\/impl\\.js'\)/);
+  assert.match(worker, /importScripts\('userland\\.js'\)/);
+  assert.doesNotMatch(worker, /importScripts\('\/(?:src|assets)\//);
+  assert.match(ps4, /load_script\('src\/ps4\/afterglow\.js'\)/);
+  assert.match(ps4, /load_file\('src\/ps4\/payload\.bin'\)/);
+  assert.match(afterglow, /async function exploit_main\(/);
+});
