@@ -50,7 +50,7 @@ jobs:
           if 'id="xp-wobkot-credits"' not in html:
               if "</body>" not in html:
                   raise SystemExit("WebKitty index.html has no closing body tag; refusing to publish without attribution.")
-              html = html.replace("</body>", credits + "\\n</body>", 1)
+              html = html.replace("</body>", credits + "\n</body>", 1)
           p.write_text(html, encoding="utf-8")
           PY
       - name: Upload host
