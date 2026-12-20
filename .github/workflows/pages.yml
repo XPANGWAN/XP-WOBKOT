@@ -219,7 +219,7 @@ jobs:
           if 'id="xp-cache-branding"' not in html:
               if "</body>" not in html:
                   raise SystemExit("WebKitty body closing tag not found; refusing to publish XP CACHE branding.")
-              html = html.replace("</body>", xp_cache_branding + "\\n</body>", 1)
+              html = html.replace("</body>", xp_cache_branding + "\n</body>", 1)
 
           if 'id="xp-wobkot-fw1404"' not in html:
               html = html.replace("</body>", note + "\n</body>", 1)
