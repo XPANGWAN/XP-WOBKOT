@@ -61,6 +61,16 @@
       </div>
     </section>
 
+    <section class="panel diagnostics-panel" aria-labelledby="diagnosticsTitle">
+      <div class="panel-head">
+        <div><span class="section-kicker" data-i18n="diagnosticsKicker">HOST CHECKS</span><h2 id="diagnosticsTitle" data-i18n="diagnosticsTitle">Static hosting diagnostics</h2></div>
+        <button class="lang" id="recheckDiagnostics" type="button" data-i18n="recheck">RECHECK</button>
+      </div>
+      <p class="diagnostics-intro" data-i18n="diagnosticsIntro">Checks whether the original source files are being served from this GitHub Pages deployment. This does not execute or validate the exploit.</p>
+      <div id="diagnosticsSummary" class="diagnostics-summary" role="status" aria-live="polite"></div>
+      <ul id="diagnosticsList" class="diagnostics-list" aria-label="Static file checks"></ul>
+    </section>
+
     <section class="lower-grid">
       <article class="mini-panel">
         <div class="mini-heading"><span class="section-kicker" data-i18n="firmwareCoverage">FIRMWARE COVERAGE</span><span class="range">9.00 — 14.02</span></div>
