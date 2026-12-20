@@ -256,11 +256,8 @@ jobs:
               var aboutHeading = document.querySelector("#about-popup > h2");
               if (aboutHeading) aboutHeading.textContent = "ABOUT XP";
             }
+            // All branded controls are already present because this script is appended before </body>.
             applyXpBranding();
-            document.addEventListener("DOMContentLoaded", applyXpBranding);
-            window.addEventListener("load", applyXpBranding);
-            var observer = new MutationObserver(function () { applyXpBranding(); });
-            observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
           })();
           </script>
           """
