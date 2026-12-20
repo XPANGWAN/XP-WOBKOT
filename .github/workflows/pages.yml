@@ -189,6 +189,38 @@ jobs:
             <a href="https://github.com/saudid0s/1404hen" style="color:#f9a8d4;font-weight:700">Official 1404hen source, requirements and compatibility ↗</a>
           </aside>
           """
+          # XP branding for WebKitty's cache control and About heading.
+          xp_cache_branding = """
+          <script id="xp-cache-branding">
+          (function () {
+            function applyXpBranding() {
+              var cacheButton = document.getElementById("updateCache");
+              if (cacheButton && cacheButton.textContent.trim() !== "XP CACHE") {
+                cacheButton.textContent = "XP CACHE";
+              }
+              document.querySelectorAll("h2").forEach(function (heading) {
+                var label = (heading.textContent || "").trim().toLowerCase();
+                if ((label === "about" || label.indexOf("about ") === 0 || label.indexOf("about webkitty") === 0) &&
+                    heading.textContent.trim() !== "ABOUT XP") {
+                  heading.textContent = "ABOUT XP";
+                }
+              });
+            }
+            if (document.readyState === "loading") {
+              document.addEventListener("DOMContentLoaded", applyXpBranding);
+            } else {
+              applyXpBranding();
+            }
+            var observer = new MutationObserver(applyXpBranding);
+            observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+          })();
+          </script>
+          """
+          if 'id="xp-cache-branding"' not in html:
+              if "</body>" not in html:
+                  raise SystemExit("WebKitty body closing tag not found; refusing to publish XP CACHE branding.")
+              html = html.replace("</body>", xp_cache_branding + "\\n</body>", 1)
+
           if 'id="xp-wobkot-fw1404"' not in html:
               html = html.replace("</body>", note + "\n</body>", 1)
           p.write_text(html, encoding="utf-8")
