@@ -38,13 +38,44 @@ jobs:
           html = p.read_text(encoding="utf-8")
           html = html.replace("<title>WebKitty</title>", "<title>XP WOBKOT — powered by WebKitty</title>", 1)
           html = html.replace('<meta name="author" content="ArabPixel">', '<meta name="author" content="XPANGWAN — independent XP WOBKOT distribution; upstream WebKitty by ArabPixel">', 1)
+          pink_theme = """
+          <style id="xp-wobkot-black-pink">
+            :root { color-scheme: dark; --xp-pink: #f472b6; --xp-pink-strong: #ec4899; --xp-pink-deep: #be185d; }
+            html, body, .mainContainer, #initial-screen, #exploit-main-screen { background-color: #08070b !important; color: #f8f4f8 !important; }
+            .bg-gray-900 { background-color: #08070b !important; }
+            .bg-gray-800, #exploit-status-panel, #payloadsSection, #choosejb-initial { background-color: #151019 !important; }
+            .bg-gray-700, .bg-gray-700\\/60 { background-color: #241a27 !important; }
+            .bg-white\\/5 { background-color: rgba(244,114,182,.055) !important; }
+            .bg-white\\/10 { background-color: rgba(244,114,182,.10) !important; }
+            .bg-blue-600, #exploitRun { background-color: var(--xp-pink-strong) !important; color: #170811 !important; }
+            .hover\\:bg-blue-700:hover { background-color: var(--xp-pink-deep) !important; color: #fff !important; }
+            .text-blue-500, .tabs button[aria-selected="true"] { color: var(--xp-pink) !important; }
+            .border-blue-500, .focus-within\\:border-blue-500:focus-within { border-color: var(--xp-pink) !important; }
+            .accent-blue-500 { accent-color: var(--xp-pink-strong) !important; }
+            input[type="radio"]:checked { background: var(--xp-pink-strong) !important; }
+            .fwSelected { background-color: var(--xp-pink-deep) !important; color: #fff !important; }
+            .tabs button[aria-selected="true"] { border-color: var(--xp-pink) !important; border-bottom-color: var(--xp-pink) !important; }
+            #ps-logo { fill: var(--xp-pink) !important; }
+            #ps-logo-container { box-shadow: 0 0 34px rgba(244,114,182,.13); border: 1px solid rgba(244,114,182,.22); }
+            .settings-btn, .about-btn, .theme-btn, #updateCache { border: 1px solid rgba(244,114,182,.16); }
+            .tabs ul, .border-gray-700 { border-color: #39263a !important; }
+            ::-webkit-scrollbar-thumb { background: var(--xp-pink-strong) !important; border-radius: 10px; }
+            button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--xp-pink) !important; outline-offset: 2px; }
+            #xp-wobkot-credits { background: #100b12 !important; border-color: rgba(244,114,182,.3) !important; }
+            @media (max-width: 640px) { #initial-screen { padding-left: 14px !important; padding-right: 14px !important; } }
+          </style>
+          """
+          if 'id="xp-wobkot-black-pink"' not in html:
+              if "</head>" not in html:
+                  raise SystemExit("WebKitty index.html has no closing head tag; refusing to publish the theme.")
+              html = html.replace("</head>", pink_theme + "\\n</head>", 1)
           credits = """
-          <footer id="xp-wobkot-credits" style="position:relative;z-index:20;margin:2rem auto 1rem;padding:1rem 1.25rem;max-width:960px;text-align:center;background:rgba(10,14,22,.94);border:1px solid rgba(148,163,184,.22);border-radius:14px;color:#cbd5e1;font:14px/1.7 system-ui,sans-serif">
+          <footer id="xp-wobkot-credits" style="position:relative;z-index:20;margin:2rem auto 1rem;padding:1rem 1.25rem;max-width:960px;text-align:center;background:#100b12;border:1px solid rgba(244,114,182,.3);border-radius:14px;color:#e9dce7;font:14px/1.7 system-ui,sans-serif">
             <div style="font-weight:800;letter-spacing:.08em;color:#fff">XP WOBKOT</div>
-            <div>Independent distribution &amp; integration by <a href="https://github.com/XPANGWAN" style="color:#93c5fd;text-decoration:none;font-weight:700">XPANGWAN</a></div>
-            <div>Powered by <a href="https://github.com/ArabPixel/WebKitty" style="color:#93c5fd;text-decoration:none">WebKitty — ArabPixel and contributors</a> · Wobkot by <a href="https://github.com/ufm42/wobkot" style="color:#93c5fd;text-decoration:none">ufm42</a></div>
-            <div style="font-size:12px;color:#94a3b8">Original developers’ credits, copyright notices and license terms remain with their respective projects. XPANGWAN claims no authorship of upstream exploit research or payloads.</div>
-            <div><a href="https://github.com/XPANGWAN/XP-WOBKOT/blob/main/UPSTREAM_NOTICES.md" style="color:#93c5fd;text-decoration:none">Credits &amp; licenses</a></div>
+            <div>Independent distribution &amp; integration by <a href="https://github.com/XPANGWAN" style="color:#f472b6;text-decoration:none;font-weight:700">XPANGWAN</a></div>
+            <div>Powered by <a href="https://github.com/ArabPixel/WebKitty" style="color:#f472b6;text-decoration:none">WebKitty — ArabPixel and contributors</a> · Wobkot by <a href="https://github.com/ufm42/wobkot" style="color:#f472b6;text-decoration:none">ufm42</a></div>
+            <div style="font-size:12px;color:#b9a9b8">Original developers’ credits, copyright notices and license terms remain with their respective projects. XPANGWAN claims no authorship of upstream exploit research or payloads.</div>
+            <div><a href="https://github.com/XPANGWAN/XP-WOBKOT/blob/main/UPSTREAM_NOTICES.md" style="color:#f472b6;text-decoration:none">Credits &amp; licenses</a></div>
           </footer>
           """
           if 'id="xp-wobkot-credits"' not in html:
