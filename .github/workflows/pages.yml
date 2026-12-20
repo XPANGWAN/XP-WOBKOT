@@ -152,12 +152,10 @@ jobs:
           </div>
           """
           if 'id="xp-wobkot-owner-credit"' not in html:
-              close_about = '''            <button onclick="aboutPopup()"
-                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
-                id="close-about">'''
-              if close_about not in html:
-                  raise SystemExit("WebKitty About credits close button not found; refusing to publish without visible XPANGWAN credit.")
-              html = html.replace(close_about, owner_credit + "\n" + close_about, 1)
+              credit_anchor = "<p>Payloads' devs</p>"
+              if credit_anchor not in html:
+                  raise SystemExit("WebKitty About Credits list anchor not found; refusing to publish without visible XPANGWAN credit.")
+              html = html.replace(credit_anchor, credit_anchor + "\\n" + owner_credit, 1)
 
           note = """
           <aside id="xp-wobkot-fw1404" style="position:relative;z-index:30;max-width:960px;margin:1.5rem auto;padding:1rem 1.25rem;background:#100b12;border:1px solid rgba(244,114,182,.38);border-radius:14px;color:#f8f4f8;font:14px/1.7 system-ui,sans-serif">
