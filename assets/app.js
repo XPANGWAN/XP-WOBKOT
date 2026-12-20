@@ -50,6 +50,7 @@ function setLanguage(next){
     if(value) el.textContent=value;
   });
   languageButton.textContent=next==="ar"?"EN":"AR";
+  detectFirmware();
 }
 languageButton.addEventListener("click",()=>setLanguage(language==="ar"?"en":"ar"));
 setLanguage("ar");
