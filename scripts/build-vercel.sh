@@ -183,8 +183,15 @@ xp_cache_branding = """
   applyXpBranding();
   document.addEventListener("DOMContentLoaded", applyXpBranding);
   window.addEventListener("load", applyXpBranding);
-  var observer = new MutationObserver(function () { applyXpBranding(); });
-  observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  // Observe only the title node; branding is applied once after the page is built.
+  // Avoid watching the entire document, which can trigger work during cache-heavy UI updates.
+  var titleNode = document.querySelector("title");
+  if (titleNode) {
+    var observer = new MutationObserver(function () {
+      if (document.title !== "XP WOBKOT") document.title = "XP WOBKOT";
+    });
+    observer.observe(titleNode, { childList: true, subtree: true, characterData: true });
+  }
 })();
 </script>
 """
