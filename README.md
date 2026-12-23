@@ -1,36 +1,69 @@
 # XP WOBKOT
 
-**XP WOBKOT** is an independent PS4 host and integration project maintained by **XPANGWAN**.
+**XP WOBKOT** is an independent PlayStation 4 host distribution maintained by **XPANGWAN**, built around the complete upstream [WebKitty](https://github.com/ArabPixel/WebKitty) interface with XP black-and-pink branding.
 
-## Firmware paths
+## Open XP WOBKOT
 
-| Firmware | Path | XP WOBKOT status |
-|---|---|---|
-| PS4 9.00–14.02 | [ArabPixel/WebKitty](https://github.com/ArabPixel/WebKitty), with the pinned Wobkot/Afterglow route | Upstream host included. XP launch remains disabled until required payload files and hardware checks are complete. |
-| PS4 14.04 | [SaudiDos/1404hen](https://github.com/saudid0s/1404hen) | Separate upstream HEN project, now documented and linked by XP WOBKOT. It is not part of Wobkot and is not launched by the XP Pages host. |
+**Main host (WebKitty interface):** https://xpangwan.github.io/XP-WOBKOT/
 
-**14.04 is not “Wobkot 14.04”.** It uses a separate exploit/HEN project and a different host workflow. The upstream README describes a Python server/runner; check its current instructions, model compatibility and issue tracker before use. XPANGWAN has not independently hardware-tested or integrated this route.
+The main Pages URL opens the full WebKitty host. The previous XP dashboard and its diagnostics remain available separately at [XP dashboard](https://xpangwan.github.io/XP-WOBKOT/xp-dashboard/).
 
-## Open the project
+## Included WebKitty capabilities
 
-GitHub Pages: https://xpangwan.github.io/XP-WOBKOT/
+- Automatic console and firmware detection.
+- Firmware-specific WebKit and kernel exploit-chain selection.
+- HEN flavor selection, including GoldHEN, nexHEN and HEN, with GoldHEN version selection.
+- Payload browser and custom payload delivery to a PS4 payload listener on port 9020.
+- Firmware-based offline caching, with cache manifests selected for the detected firmware.
+- Automatic jailbreak, retry and reload options, plus the barebone jailbreak experience.
+- Payload descriptions and unsupported-payload protections.
+- Multiple languages, layouts and themes; XP's published build keeps the black-and-pink visual identity.
+- Advanced payload visibility controls.
+- Optional local network scanning and remote payload delivery when hosted locally with [PS4-Websrv](https://github.com/ArabPixel/ps4-websrv).
 
-The published WebKitty host covers the Wobkot path. Firmware 14.04 users must consult the [official 1404hen repository](https://github.com/saudid0s/1404hen); this Pages site does not proxy or execute its server workflow. A successful page load is not proof that jailbreak succeeded. Never update firmware merely to test a host.
+## Firmware compatibility
 
-## Repository contents
+XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upstream snapshot. WebKitty contains multiple exploit chains; a firmware being listed does **not** mean every chain or payload supports it.
+
+| WebKitty route | Firmware range in upstream README |
+|---|---|
+| Have A Bad Time / Stack Uninitialized Read + BPF Double Free | 4.50–5.07 |
+| Bad Hoist + sleirsgoevy's kexploit | 6.70–6.72 |
+| CSSFontFace + Afterglow | 6.00–6.72 |
+| PSFree + Lapse | 7.00–9.60 |
+| CSSFontFace + Lapse | 7.00–11.02 |
+| CSSFontFace + Netctrl | 9.00–11.02 |
+| Wobkot (Slopkit) + Lapse | 9.00–12.02 |
+| Wobkot (Slopkit) + Afterglow | 9.00–14.02 |
+| Slopkit + Lapse | 10.00–12.02 |
+| Slopkit + Netctrl | 12.50–13.00 |
+| Slopkit + Relapse | 12.50–13.52 |
+| Slopkit + Afterglow | 14.00–14.02 |
+| Slopkit + Blackpool | 14.04 |
+| HEN payload loader | 5.05 and later |
+
+**Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for the exact chain and its limitations. Do not update console firmware to test a host.
+
+## Upstream synchronization
+
+The vendored WebKitty submodule is pinned to commit `05f142e8074d23ce10bfa1ce9427a9251c200d16` (2026-12-22). This snapshot updates GoldHEN to v2.4b19.3 and refreshes the corresponding firmware cache manifests.
+
+The original Wobkot source remains preserved under `vendor/wobkot/`; its standalone XP dashboard diagnostics are not a substitute for WebKitty's firmware-specific routing.
+
+## Repository structure
 
 | Path | Purpose |
 |---|---|
-| `vendor/webkitty/` | Pinned upstream WebKitty host |
+| `vendor/webkitty/` | Pinned upstream WebKitty host (Git submodule) |
 | `vendor/wobkot/` | Original Wobkot source and provenance |
-| `assets/`, `index.html` | XP dashboard, firmware routing and diagnostics |
-| `docs/` | Compatibility and license records |
-| `.github/workflows/` | Validation and Pages deployment |
+| `assets/`, `index.html` | Preserved XP dashboard, firmware routing and diagnostics |
+| `docs/` | Compatibility, synchronization and license records |
+| `.github/workflows/` | Validation and GitHub Pages deployment |
 
-## Licensing
+## Licensing and credits
 
-WebKitty remains AGPL-3.0, Wobkot remains MIT, and third-party files retain their own notices. 1404hen is referenced but no exploit code or binaries from it are copied into XP WOBKOT by this update. The top-level XP MIT license applies only to original XP-authored files as described in `LICENSE`.
+WebKitty remains **AGPL-3.0-or-later** and retains its upstream license and contributor credits. Wobkot remains **MIT** with its original notice. Other payloads, binaries, libraries and assets retain their respective authorship and license terms. The root XP MIT license applies only to original XP-authored files as described in `LICENSE`.
 
-See [CREDITS.md](CREDITS.md), [THIRD_PARTY_LICENSES.md](docs/THIRD_PARTY_LICENSES.md) and [UPSTREAM_NOTICES.md](UPSTREAM_NOTICES.md).
+See [CREDITS.md](CREDITS.md), [third-party license inventory](docs/THIRD_PARTY_LICENSES.md), [upstream notices](UPSTREAM_NOTICES.md) and [WebKitty sync record](docs/WEBKITTY_SYNC.md).
 
-XP WOBKOT is independent and is not affiliated with or endorsed by Sony Interactive Entertainment.
+XP WOBKOT is an independent project and is not affiliated with or endorsed by Sony Interactive Entertainment.
