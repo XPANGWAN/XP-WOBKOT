@@ -229,7 +229,7 @@ cache_theme = """
 if 'id="xp-cache-page-theme"' not in cache_html:
     if "</head>" not in cache_html:
         raise SystemExit("cache.html has no closing head tag; refusing to publish XP CACHE theme.")
-    cache_html = cache_html.replace("</head>", cache_theme + "\\n</head>", 1)
+    cache_html = cache_html.replace("</head>", cache_theme + "\n</head>", 1)
 cache_page.write_text(cache_html, encoding="utf-8")
 
 PY
