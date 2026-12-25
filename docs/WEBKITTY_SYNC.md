@@ -19,13 +19,13 @@ The upstream comparison reports two commits ahead and no divergence. The synchro
 
 ## Published layout
 
-The GitHub Pages workflow copies the pinned `vendor/webkitty/` contents to the site root, then applies XP's existing branding and integration patches. The host remains at the XP GitHub Pages URL, with the upstream demo-host redirect disabled. The workflow keeps the XPWOBKOT title, black-and-pink appearance, XP CACHE / ABOUT XP labels, credits and firmware 14.04 note.
+The GitHub Pages workflow copies the pinned `vendor/webkitty/` contents to the site root, then applies XP's existing branding and integration patches. The host remains at the XP GitHub Pages URL, with the upstream demo-host redirect disabled. The published interface keeps the XPWOBKOT title, black-and-pink appearance and XP CACHE / ABOUT XP labels. The extra footer attribution block and the standalone 14.04 promotional note are no longer injected into the visible homepage; legal notices remain in repository documentation and upstream license files.
 
 The separate `XPANGWAN/XPANGWAN.github.io` deployment workflow checks out the latest `XP-WOBKOT` main branch with recursive submodules and publishes that source at the root domain. It does not require a direct change to the root repository for this upstream synchronization.
 
 ## Firmware distinction
 
-WebKitty supports several different exploit chains. In the inspected upstream README, Wobkot (Slopkit) + Afterglow is listed for 9.00–14.02, while Slopkit + Blackpool is listed for 14.04. The latter is not a Wobkot 14.04 chain. Always use WebKitty's exact firmware routing and compatibility table; do not generalize one chain's range to another.
+WebKitty supports several different exploit chains. In the inspected upstream README, Wobkot (Slopkit) + Afterglow is listed for 9.00–14.02, while Slopkit + Blackpool is listed for 14.04. The latter is not a Wobkot 14.04 chain. The technical distinction remains documented here for accuracy, but the standalone 14.04 notice is not displayed on the homepage. Always use WebKitty's exact firmware routing and compatibility table; do not generalize one chain's range to another.
 
 ## Licensing and provenance
 

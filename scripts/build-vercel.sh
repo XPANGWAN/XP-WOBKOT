@@ -60,7 +60,6 @@ pink_theme = """
   .tabs ul, .border-gray-700 { border-color: #39263a !important; }
   ::-webkit-scrollbar-thumb { background: var(--xp-pink-strong) !important; border-radius: 10px; }
   button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--xp-pink) !important; outline-offset: 2px; }
-  #xp-wobkot-credits { background: #100b12 !important; border-color: rgba(244,114,182,.3) !important; }
 
   /* Finish the XP black/pink palette across every remaining accent. */
   :root { --xp-bg:#08070b; --xp-panel:#151019; --xp-panel-raised:#211725; --xp-border:#39263a; --xp-pink:#f472b6; --xp-pink-bright:#ec4899; --xp-pink-soft:#f9a8d4; --xp-pink-deep:#be185d; }
@@ -125,20 +124,6 @@ if 'id="xp-wobkot-black-pink"' not in html:
     if "</head>" not in html:
         raise SystemExit("WebKitty index.html has no closing head tag; refusing to publish the theme.")
     html = html.replace("</head>", pink_theme + "\n</head>", 1)
-credits = """
-<footer id="xp-wobkot-credits" style="position:relative;z-index:20;margin:2rem auto 1rem;padding:1rem 1.25rem;max-width:960px;text-align:center;background:#100b12;border:1px solid rgba(244,114,182,.3);border-radius:14px;color:#e9dce7;font:14px/1.7 system-ui,sans-serif">
-  <div style="font-weight:800;letter-spacing:.08em;color:#fff">XP WOBKOT</div>
-  <div>Independent distribution &amp; integration by <a href="https://github.com/XPANGWAN" style="color:#f472b6;text-decoration:none;font-weight:700">XPANGWAN</a></div>
-  <div>Powered by <a href="https://github.com/ArabPixel/WebKitty" style="color:#f472b6;text-decoration:none">WebKitty — ArabPixel and contributors</a> · Wobkot by <a href="https://github.com/ufm42/wobkot" style="color:#f472b6;text-decoration:none">ufm42</a></div>
-  <div style="font-size:12px;color:#b9a9b8">Original developers’ credits, copyright notices and license terms remain with their respective projects. XPANGWAN claims no authorship of upstream exploit research or payloads.</div>
-  <div><a href="https://github.com/XPANGWAN/XP-WOBKOT/blob/main/UPSTREAM_NOTICES.md" style="color:#f472b6;text-decoration:none">Credits &amp; licenses</a></div>
-</footer>
-"""
-if 'id="xp-wobkot-credits"' not in html:
-    if "</body>" not in html:
-        raise SystemExit("WebKitty index.html has no closing body tag; refusing to publish without attribution.")
-    html = html.replace("</body>", credits + "\n</body>", 1)
-
 # Add the XP project owner directly inside WebKitty's visible About > Credits list.
 owner_credit = """
 <div id="xp-wobkot-owner-credit" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;margin:1rem 0 .5rem;padding:.85rem 1rem;text-align:center;background:rgba(244,114,182,.09);border:1px solid rgba(244,114,182,.42);border-radius:12px">
@@ -154,13 +139,6 @@ if 'id="xp-wobkot-owner-credit"' not in html:
         raise SystemExit("WebKitty About Credits list anchor not found; refusing to publish without visible XPANGWAN credit.")
     html = html.replace(credit_anchor, credit_anchor + "\n" + owner_credit, 1)
 
-note = """
-<aside id="xp-wobkot-fw1404" style="position:relative;z-index:30;max-width:960px;margin:1.5rem auto;padding:1rem 1.25rem;background:#100b12;border:1px solid rgba(244,114,182,.38);border-radius:14px;color:#f8f4f8;font:14px/1.7 system-ui,sans-serif">
-  <strong style="color:#f472b6">XP WOBKOT · PS4 Firmware 14.04</strong>
-  <p style="margin:.45rem 0">Firmware 14.04 uses a separate project (1404hen), not the Wobkot 9.00–14.02 chain. This WebKitty host does not launch 1404hen.</p>
-  <a href="https://github.com/saudid0s/1404hen" style="color:#f9a8d4;font-weight:700">Official 1404hen source, requirements and compatibility ↗</a>
-</aside>
-"""
 # XP branding: target the exact upstream controls and override the upstream blue cache styling.
 xp_cache_branding = """
 <style id="xp-cache-branding-style">
@@ -200,8 +178,6 @@ if 'id="xp-cache-branding"' not in html:
         raise SystemExit("WebKitty body closing tag not found; refusing to publish XP CACHE branding.")
     html = html.replace("</body>", xp_cache_branding + "\n</body>", 1)
 
-if 'id="xp-wobkot-fw1404"' not in html:
-    html = html.replace("</body>", note + "\n</body>", 1)
 p.write_text(html, encoding="utf-8")
 
 # The actual caching screen is a separate cache.html page, not the Update Cache button.
