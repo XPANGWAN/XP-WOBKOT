@@ -1,31 +1,34 @@
 # WebKitty upstream synchronization record
 
-Review date: 2026-12-24
+Review date: 2026-12-26
 
 - Upstream: https://github.com/ArabPixel/WebKitty
 - Branch inspected: `main`
-- Pinned upstream commit: `d442aa9be94b4aa0ee64aad426102311ad97c6b3`
-- Previous XP pin: `05f142e8074d23ce10bfa1ce9427a9251c200d16`
+- Previous XP submodule pin (verified from Git tree): `71232aafc76bcc6c4a67ce212724f576b5221206`
+- Updated upstream pin: `f56338176389a51b748a31c6e16c7588c55cab86`
+- Difference: six upstream commits ahead; no commits behind.
 - Upstream license: AGPL-3.0-or-later (`vendor/webkitty/LICENSE`)
 
-## Changes since the previous pin
+## Changes included
 
-The upstream comparison reports two commits ahead and no divergence. The synchronized snapshot includes:
+The six upstream commits after XP's actual submodule pin include:
 
-- Retains GoldHEN v2.4b19.3 and the refreshed firmware cache manifests from the previous XP update.
-- Re-enables automatic PS4 cache detection on page load. When a PS4 browser has no application cache and devMode is off, it redirects to the dedicated `cache.html` flow. Other platforms and devMode are not redirected by this check.
-- Adds Polish language support, including the language resource, language selector entry and cache-manifest references.
-- Preserves upstream firmware routing, exploit-chain selection, payload handling and cache page implementation.
+- Refreshes to firmware-specific cache manifests, including the new 14.05 manifest references.
+- Updates to HEN selection and firmware metadata.
+- Changes to the modern and legacy jailbreak flows, including a substantial legacy-flow revision.
+- Payload catalog and payload binary refreshes.
+- Adds Slovak language resources.
+- Updates Linux loader payload metadata to state support through 14.05.
 
-## Published layout
+**Firmware accuracy:** the 14.05 change updates Linux payload compatibility metadata. It does not add or prove a new 14.05 jailbreak exploit chain. The upstream compatibility table continues to distinguish the Wobkot/Afterglow route through 14.02 from the separate Slopkit/Blackpool route for 14.04. Do not infer console jailbreak compatibility from a cache manifest or Linux payload label.
 
-The GitHub Pages workflow copies the pinned `vendor/webkitty/` contents to the site root, then applies XP's existing branding and integration patches. The host remains at the XP GitHub Pages URL, with the upstream demo-host redirect disabled. The published interface keeps the XPWOBKOT title, black-and-pink appearance and XP CACHE / ABOUT XP labels. The extra footer attribution block and the standalone 14.04 promotional note are no longer injected into the visible homepage; legal notices remain in repository documentation and upstream license files.
+## XP integration and deployment safeguards
 
-The separate `XPANGWAN/XPANGWAN.github.io` deployment workflow checks out the latest `XP-WOBKOT` main branch with recursive submodules and publishes that source at the root domain. It does not require a direct change to the root repository for this upstream synchronization.
+The existing GitHub Pages workflow remains responsible for copying the pinned `vendor/webkitty/` contents to the site root and applying XP's branding/integration patches. The published host remains at the XP GitHub Pages URL; the upstream demo-host redirect is intentionally disabled. The XPWOBKOT title, black-and-pink appearance, XP CACHE / ABOUT XP labels, and separate XP dashboard path are preserved.
 
-## Firmware distinction
+Before publishing, the workflow checks for the upstream title and cache source files it patches, verifies the expected redirect block, and applies the XP cache-page branding. The workflow must pass after this submodule update; the actual PS4 browser cache flow still needs hardware confirmation.
 
-WebKitty supports several different exploit chains. In the inspected upstream README, Wobkot (Slopkit) + Afterglow is listed for 9.00–14.02, while Slopkit + Blackpool is listed for 14.04. The latter is not a Wobkot 14.04 chain. The technical distinction remains documented here for accuracy, but the standalone 14.04 notice is not displayed on the homepage. Always use WebKitty's exact firmware routing and compatibility table; do not generalize one chain's range to another.
+The separate `XPANGWAN/XPANGWAN.github.io` deployment workflow checks out the latest `XP-WOBKOT` main branch with recursive submodules and publishes that source at the root domain.
 
 ## Licensing and provenance
 
@@ -36,4 +39,4 @@ WebKitty supports several different exploit chains. In the inspected upstream RE
 
 ## Validation boundary
 
-This synchronization updates the WebKitty submodule pointer and records the upstream changes. It does not claim that XP has independently hardware-tested every firmware/chain combination or the PS4 auto-cache flow. GitHub Actions must pass repository validation and Pages deployment; the auto-cache behavior should also be confirmed on an actual PS4 browser.
+The update changes the WebKitty submodule pointer and synchronization records only; XP's own dashboard, branding, deployment workflow, and Wobkot source are not intentionally redesigned. GitHub Actions validation and Pages deployment must pass before considering the published update complete. No claim is made that every firmware/chain combination has been independently hardware-tested.
