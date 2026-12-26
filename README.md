@@ -1,12 +1,12 @@
 # XP WOBKOT
 
-**XP WOBKOT** is an independent PlayStation 4 host distribution maintained by **XPANGWAN**, built around the complete upstream [WebKitty](https://github.com/ArabPixel/WebKitty) interface with XP black-and-pink branding.
+**XP WOBKOT** is an independent PlayStation 4 host distribution maintained by **XPANGWAN**, built around the upstream [WebKitty](https://github.com/ArabPixel/WebKitty) host with XP black-and-pink branding.
 
 ## Open XP WOBKOT
 
 **Main host (WebKitty interface):** https://xpangwan.github.io/XP-WOBKOT/
 
-The main Pages URL opens the full WebKitty host. The previous XP dashboard and its diagnostics remain available separately at [XP dashboard](https://xpangwan.github.io/XP-WOBKOT/xp-dashboard/).
+The main Pages URL opens the full WebKitty host. The XP dashboard and its diagnostics remain available separately at [XP dashboard](https://xpangwan.github.io/XP-WOBKOT/xp-dashboard/).
 
 ## Included WebKitty capabilities
 
@@ -42,11 +42,11 @@ XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upst
 | Slopkit + Blackpool | 14.04 |
 | HEN payload loader | 5.05 and later |
 
-**Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for the exact chain and its limitations. Do not update console firmware to test a host.
+**Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. The latest upstream change mentions Linux payload compatibility through 14.05; it does not add a new 14.05 jailbreak chain. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for exact chain limitations. Do not update console firmware to test a host.
 
 ## Upstream synchronization
 
-The vendored WebKitty submodule is pinned to commit `05f142e8074d23ce10bfa1ce9427a9251c200d16` (2026-12-22). This snapshot updates GoldHEN to v2.4b19.3 and refreshes the corresponding firmware cache manifests.
+The vendored WebKitty submodule is pinned to commit `f56338176389a51b748a31c6e16c7588c55cab86` (2026-12-25). This update brings in six upstream commits after XP's previous pin, including refreshed firmware cache manifests, jailbreak and firmware-routing changes, payload catalog/binary updates, and Slovak language support.
 
 The original Wobkot source remains preserved under `vendor/wobkot/`; its standalone XP dashboard diagnostics are not a substitute for WebKitty's firmware-specific routing.
 
