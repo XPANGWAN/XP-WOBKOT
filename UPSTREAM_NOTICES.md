@@ -3,9 +3,10 @@
 ## WebKitty
 - Project: https://github.com/ArabPixel/WebKitty
 - Included at: `vendor/webkitty/` (Git submodule)
-- Pinned commit: `05f142e8074d23ce10bfa1ce9427a9251c200d16` (2026-12-22)
+- Pinned commit: `f56338176389a51b748a31c6e16c7588c55cab86` (2026-12-25)
+- Previous XP pin: `71232aafc76bcc6c4a67ce212724f576b5221206`
 - License: AGPL-3.0-or-later; upstream LICENSE, credits and copyright notices remain in the submodule.
-- This snapshot includes the GoldHEN v2.4b19.3 update and refreshed firmware cache manifests. See [docs/WEBKITTY_SYNC.md](docs/WEBKITTY_SYNC.md).
+- This synchronization includes six upstream commits: firmware cache-manifest refreshes, firmware/jailbreak/HEN and payload catalog changes, payload binary updates, Slovak language support, and Linux payload metadata extending its stated range to 14.05. This does not establish a new 14.05 jailbreak chain. See [docs/WEBKITTY_SYNC.md](docs/WEBKITTY_SYNC.md).
 
 ## Wobkot
 - Project: https://github.com/ufm42/wobkot
