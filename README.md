@@ -42,11 +42,13 @@ XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upst
 | Slopkit + Blackpool | 14.04 |
 | HEN payload loader | 5.05 and later |
 
-**Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. The latest upstream change mentions Linux payload compatibility through 14.05; it does not add a new 14.05 jailbreak chain. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for exact chain limitations. Do not update console firmware to test a host.
+**14.05 status:** The pinned upstream source now contains an early 14.05 browser-exploit path and related fixes, but upstream's tested compatibility table still does not name a userland/kernel exploit pair for 14.05. Treat this path as experimental, not as a universally verified jailbreak. Reports indicate it may require retries and must be run again after a reboot. Do not update console firmware solely to use this host.
+
+**Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for exact chain limitations.
 
 ## Upstream synchronization
 
-The vendored WebKitty submodule is pinned to commit `f56338176389a51b748a31c6e16c7588c55cab86` (2026-12-25). This update brings in six upstream commits after XP's previous pin, including refreshed firmware cache manifests, jailbreak and firmware-routing changes, payload catalog/binary updates, and Slovak language support.
+The vendored WebKitty submodule is pinned to commit `4fc48bcae30f19520f05753b0cdf296d6893d1c9` (2026-12-27). This sync advances seven commits beyond XP's previous pin, including 14.05 exploit-flow fixes, corrected worker paths, a missing font asset and cache-manifest entry, a 14.05 call-argument workaround, Linux payload compatibility updates, and exploit cleanup.
 
 The original Wobkot source remains preserved under `vendor/wobkot/`; its standalone XP dashboard diagnostics are not a substitute for WebKitty's firmware-specific routing.
 
