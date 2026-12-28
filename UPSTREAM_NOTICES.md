@@ -8,7 +8,7 @@
 - Difference: seven upstream commits ahead; no commits behind.
 - License: AGPL-3.0-or-later; upstream LICENSE, credits and copyright notices remain in the submodule.
 - This sync includes the early 14.05 browser-exploit path and follow-up fixes: worker path correction, exploit cleanup, a hanging-behavior adjustment, Linux payload metadata and binaries, the missing 14.05 font asset/cache entry, corrected font URL, and a null-call guard/call-argument workaround.
-- **14.05 remains experimental:** upstream's README compatibility table still does not identify a tested userland/kernel pair for 14.05. Do not present it as universally verified or as the Wobkot/Afterglow route.
+- **14.05 route:** WebKitty now includes the `Exlpo` browser-exploit route, and current WebKitty/ConsoleMods guidance includes firmware 14.05. The upstream tested-chain table still leaves its userland/kernel pair unnamed, so keep it distinct from Wobkot/Afterglow and Slopkit/Blackpool rather than assigning it an inaccurate chain label.
 - See [docs/WEBKITTY_SYNC.md](docs/WEBKITTY_SYNC.md) for the commit-by-commit record.
 
 ## Wobkot

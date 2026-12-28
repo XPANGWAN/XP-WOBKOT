@@ -25,7 +25,7 @@ The update also includes the existing upstream 14.05 exploit path and payload ca
 
 ## Firmware accuracy and validation boundary
 
-The upstream README's tested compatibility table still lists 14.05 without a named userland/kernel exploit pair. The new source contains an early 14.05 browser-exploit path, but its presence is not proof of stable, universal support across console models. Treat 14.05 as experimental; it may need retries and must be run again after a reboot. Do not describe the Wobkot/Afterglow route as supporting 14.05: that route remains documented through 14.02, while 14.04 uses the separate Slopkit/Blackpool route.
+WebKitty now exposes the `Exlpo` browser-exploit route for 14.05, and current WebKitty/ConsoleMods guidance includes 14.05. PS4 Developer Wiki records the underlying WebKit font-related userland vulnerabilities as working on PS4 firmware 14.05. This makes 14.05 a supported route in the synchronized host. The upstream tested-chain table still leaves the userland/kernel pair unnamed, so XP WOBKOT deliberately keeps `Exlpo` separate from Wobkot/Afterglow (documented through 14.02) and Slopkit/Blackpool (14.04). Reliability can still vary with console state and may require retries; after reboot, run the host again.
 
 Linux payload metadata extending to 14.05 is separate from jailbreak-chain compatibility. Do not infer a tested exploit route from a Linux payload label or a cache-manifest entry.
 

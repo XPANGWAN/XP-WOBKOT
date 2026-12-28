@@ -40,9 +40,10 @@ XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upst
 | Slopkit + Relapse | 12.50–13.52 |
 | Slopkit + Afterglow | 14.00–14.02 |
 | Slopkit + Blackpool | 14.04 |
+| Exlpo (14.05 browser-exploit path) | 14.05 |
 | HEN payload loader | 5.05 and later |
 
-**14.05 status:** The pinned upstream source now contains an early 14.05 browser-exploit path and related fixes, but upstream's tested compatibility table still does not name a userland/kernel exploit pair for 14.05. Treat this path as experimental, not as a universally verified jailbreak. Reports indicate it may require retries and must be run again after a reboot. Do not update console firmware solely to use this host.
+**14.05 status:** WebKitty now includes the `Exlpo` browser-exploit route for 14.05. The underlying WebKit font-related userland vulnerabilities are documented as working on PS4 firmware 14.05, and current WebKitty guidance includes 14.05. This is a supported WebKitty route in this build; it is separate from the older Wobkot/Afterglow and Slopkit/Blackpool chains. The upstream compatibility table still leaves the 14.05 userland/kernel pair unnamed, so XP WOBKOT does not relabel it as one of those older chains. As with any exploit host, success can vary by console state and may require another attempt; run it again after a reboot. Do not update console firmware solely to use this host.
 
 **Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for exact chain limitations.
 
