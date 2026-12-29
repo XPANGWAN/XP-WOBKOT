@@ -1,41 +1,38 @@
 # WebKitty upstream synchronization record
 
-Review date: 2026-12-28
+Review date: 2026-12-29
 
 - Upstream: https://github.com/ArabPixel/WebKitty
 - Branch inspected: `main`
-- Previous XP submodule pin: `f56338176389a51b748a31c6e16c7588c55cab86`
-- Updated upstream pin: `4fc48bcae30f19520f05753b0cdf296d6893d1c9`
-- Difference: seven upstream commits ahead; no commits behind.
+- Previous XP submodule pin: `4fc48bcae30f19520f05753b0cdf296d6893d1c9`
+- Updated upstream pin: `191e89994121edba74a747f7ba8bc31ded2e1ec4`
+- Difference: six upstream commits ahead; no commits behind.
 - Upstream license: AGPL-3.0-or-later (`vendor/webkitty/LICENSE`)
 
 ## Changes included
 
-The seven upstream commits after the previous XP pin include:
+The six upstream commits after the previous XP pin add:
 
-1. **Worker path correction:** the 14.05 exploit now loads `src/exlpo/rpc_worker.js` from its actual location.
-2. **Exploit cleanup:** removes the temporary debug alert and the prior automatic-start wrapper from the 14.05 exploit page.
-3. **Hanging-behavior adjustment:** adopts a loopback connection behavior intended to avoid waiting on an external network connection.
-4. **Linux payload updates:** refreshes Linux payload binaries and updates the stated compatibility metadata to include firmware 6.00 and 14.05.
-5. **14.05 font asset:** adds `src/exlpo/f.ttf` to the 14.05 cache manifest.
-6. **Font URL correction:** points the 14.05 exploit's font requests to `src/exlpo/f.ttf`.
-7. **14.05 call-argument workaround:** skips missing call entries and only adds available spray calls, avoiding invalid entries in the generated call sequence.
+1. **New theme assets:** four additional color-theme stylesheets and their showcase images. XP's published build continues to use its fixed black-and-pink theme; these upstream assets do not replace the XP palette or expose a theme picker.
+2. **Internet connection indicator:** a lightweight status indicator in the header, separate from firmware-based offline caching.
+3. **Italian language:** Italian translation resources and the language selector entry.
+4. **Cache manifest refresh:** updated firmware manifests to include the newer language resources, including Polish and Slovak.
+5. **Linux loader symlink support:** upstream payload-loader changes for symlink handling.
+6. **Linux payload refresh:** updated Linux loader payload binaries.
 
-The update also includes the existing upstream 14.05 exploit path and payload catalog changes already present in the previous pin.
+The earlier 14.05 path and its follow-up fixes remain included from the previous pin; this synchronization does not claim a newly verified 14.05 kernel chain.
 
 ## Firmware accuracy and validation boundary
 
-WebKitty now exposes the `Exlpo` browser-exploit route for 14.05, and current WebKitty/ConsoleMods guidance includes 14.05. PS4 Developer Wiki records the underlying WebKit font-related userland vulnerabilities as working on PS4 firmware 14.05. This makes 14.05 a supported route in the synchronized host. The upstream tested-chain table still leaves the userland/kernel pair unnamed, so XP WOBKOT deliberately keeps `Exlpo` separate from Wobkot/Afterglow (documented through 14.02) and Slopkit/Blackpool (14.04). Reliability can still vary with console state and may require retries; after reboot, run the host again.
-
-Linux payload metadata extending to 14.05 is separate from jailbreak-chain compatibility. Do not infer a tested exploit route from a Linux payload label or a cache-manifest entry.
+WebKitty continues to expose the `Exlpo` browser-exploit route for 14.05. The upstream tested-chain table still leaves the userland/kernel pair unnamed, so XP WOBKOT deliberately keeps `Exlpo` separate from Wobkot/Afterglow (documented through 14.02) and Slopkit/Blackpool (14.04). Reliability can vary with console state and hardware testing remains necessary. Do not infer a tested exploit route from Linux payload metadata or a cache-manifest entry.
 
 ## XP integration and deployment safeguards
 
 The existing GitHub Pages workflow copies the pinned `vendor/webkitty/` contents to the site root and applies XP's integration patches. The published host remains on the XP GitHub Pages URL; the upstream demo-host redirect remains disabled. The XPWOBKOT title, black-and-pink visual identity, XP CACHE / ABOUT XP labels, and separate XP dashboard path are preserved.
 
-The workflow checks for the upstream title and cache source files it patches, verifies the expected redirect block, and applies the XP cache-page branding. GitHub Actions validation and Pages deployment must pass before considering the published update complete. The actual PS4 browser cache flow and 14.05 behavior still require hardware confirmation.
+The workflow continues to validate the expected upstream source anchors before applying XP branding. GitHub Actions validation and Pages deployment must pass before considering the update published. The actual PS4 browser cache flow, the new connection indicator, and 14.05 behavior still require device-side confirmation.
 
-The separate `XPANGWAN/XPANGWAN.github.io` repository deploys the latest `XP-WOBKOT` main branch with recursive submodules, so its root-domain workflow must also be run after this synchronization.
+The separate `XPANGWAN/XPANGWAN.github.io` repository deploys the latest `XP-WOBKOT` main branch with recursive submodules; its root-domain deployment must be run after this synchronization.
 
 ## Licensing and provenance
 
@@ -46,4 +43,4 @@ The separate `XPANGWAN/XPANGWAN.github.io` repository deploys the latest `XP-WOB
 
 ## Validation boundary
 
-This synchronization updates the WebKitty submodule pointer and records the upstream changes. It does not redesign XP's dashboard, branding, Wobkot source, or existing deployment integration. GitHub Actions validation and Pages deployment must pass before considering the update complete. No claim is made that every firmware/chain combination has been independently hardware-tested.
+This synchronization advances the WebKitty submodule pointer and updates the synchronization records. It does not redesign XP's dashboard, branding, Wobkot source, or deployment integration. GitHub Actions validation and Pages deployment must pass before considering the update complete. No claim is made that every firmware/chain combination has been independently hardware-tested.

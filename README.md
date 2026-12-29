@@ -49,7 +49,7 @@ XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upst
 
 ## Upstream synchronization
 
-The vendored WebKitty submodule is pinned to commit `4fc48bcae30f19520f05753b0cdf296d6893d1c9` (2026-12-27). This sync advances seven commits beyond XP's previous pin, including 14.05 exploit-flow fixes, corrected worker paths, a missing font asset and cache-manifest entry, a 14.05 call-argument workaround, Linux payload compatibility updates, and exploit cleanup.
+The vendored WebKitty submodule is pinned to commit `191e89994121edba74a747f7ba8bc31ded2e1ec4` (2026-12-29), six upstream commits beyond the previous XP pin. The sync adds the latest upstream theme assets, Italian language support, an internet-connection status indicator, refreshed firmware cache manifests (including Polish and Slovak resources), and symlink support plus refreshed Linux loader payloads. XP's deployment overrides continue to preserve the existing black-and-pink XPWOBKOT identity and layout.
 
 The original Wobkot source remains preserved under `vendor/wobkot/`; its standalone XP dashboard diagnostics are not a substitute for WebKitty's firmware-specific routing.
 
