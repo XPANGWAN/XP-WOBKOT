@@ -284,7 +284,7 @@ jobs:
             #ps-logo-container {border-color:rgba(255,120,185,.3) !important;}
             [class*="text-gray-"],[class*="text-slate-"] {color:#d0c4d0 !important;}
             ::selection {background:rgba(255,79,163,.34) !important;color:#fff !important;}
-</style>
+          </style>
           """
           if 'id="xp-wobkot-black-pink"' not in html:
               if "</head>" not in html:
