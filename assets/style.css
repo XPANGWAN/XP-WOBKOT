@@ -97,3 +97,44 @@ footer{border-top-color:rgba(244,114,182,.12);color:#938795}
 @media(prefers-reduced-motion:no-preference){
   .lang,.state,.source-links a,.diagnostics-panel summary{transition:background-color .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease}
 }
+
+
+/* XP color-only refinement: richer black, cleaner rose pink, balanced silver. */
+:root {
+  --bg:#070609;
+  --panel:#100d14;
+  --panel-raised:#17111b;
+  --line:rgba(255,190,220,.14);
+  --text:#fbf7fa;
+  --muted:#b2a5b2;
+  --silver:#e2d8e1;
+  --pink:#ff78b9;
+  --pink-bright:#ff4fa3;
+  --pink-soft:#ffb0d3;
+  --pink-deep:#a91559;
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -20%,rgba(255,79,163,.13),transparent 47%),
+    radial-gradient(ellipse at 92% 58%,rgba(255,120,185,.035),transparent 38%),
+    var(--bg);
+  color:var(--text);
+}
+.main-card,.diagnostics-panel {
+  background:linear-gradient(145deg,rgba(23,17,27,.98),rgba(13,10,16,.98));
+  border-color:var(--line);
+}
+.hero h1 {
+  background:linear-gradient(105deg,#fff 7%,#ffd0e5 48%,#ff5ca9 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.status-pill,.state {
+  color:var(--pink-soft);
+  background:rgba(255,120,185,.09);
+  border-color:rgba(255,120,185,.25);
+}
+.notice {color:#e8c4d7}
+a,.source-links a {color:var(--pink-soft)}
+a:hover,.source-links a:hover {color:#fff}
+:focus-visible {outline-color:var(--pink-bright)}
+::selection {background:rgba(255,79,163,.34);color:#fff}
