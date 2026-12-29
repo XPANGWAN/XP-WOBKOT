@@ -194,6 +194,66 @@ jobs:
             .owner-credit { color:#f472b6 !important;text-decoration:none;font-weight:700; }
             .owner-credit:hover { color:#f9a8d4 !important; }
             /* XP WOBKOT keeps one fixed black/pink color scheme; language and layout settings remain available. */
+
+            /* Premium XP finish: deeper charcoal surfaces, restrained rose glow, and clearer hierarchy. */
+            :root {
+              --xp-bg:#08070c;
+              --xp-surface:#121019;
+              --xp-surface-raised:#191421;
+              --xp-border:rgba(235,205,226,.13);
+              --xp-pink:#f472b6;
+              --xp-pink-bright:#ec4899;
+              --xp-pink-soft:#f9a8d4;
+              --xp-pink-deep:#9d174d;
+            }
+            html, body, .mainContainer, #initial-screen, #exploit-main-screen {
+              background:
+                radial-gradient(ellipse at 50% -16%,rgba(190,24,93,.14),transparent 48%),
+                var(--xp-bg) !important;
+            }
+            .bg-gray-800, #exploit-status-panel, #payloadsSection, #choosejb-initial {
+              background:linear-gradient(145deg,rgba(25,20,33,.98),rgba(16,13,21,.98)) !important;
+              border-color:var(--xp-border) !important;
+              box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035);
+            }
+            .bg-gray-700, .bg-gray-700\\/60 { background-color:#211925 !important; }
+            #exploitRun, #updateCache {
+              background:linear-gradient(115deg,#ec4899,#f472b6) !important;
+              color:#190b13 !important;
+              border:1px solid rgba(249,168,212,.55) !important;
+              box-shadow:0 7px 22px rgba(236,72,153,.16),inset 0 1px rgba(255,255,255,.22);
+              border-radius:10px !important;
+            }
+            #exploitRun:hover, #updateCache:hover {
+              background:linear-gradient(115deg,#be185d,#ec4899) !important;
+              color:#fff !important;
+              box-shadow:0 9px 26px rgba(236,72,153,.22);
+            }
+            .tabs button[aria-selected="true"], .fwSelected {
+              background:rgba(244,114,182,.13) !important;
+              color:#f9a8d4 !important;
+              border-color:rgba(244,114,182,.48) !important;
+              box-shadow:inset 0 -2px #f472b6,0 5px 18px rgba(236,72,153,.08);
+            }
+            #ps-logo-container {
+              background:radial-gradient(circle,rgba(244,114,182,.09),rgba(15,12,18,.92) 70%) !important;
+              border-color:rgba(244,114,182,.3) !important;
+              box-shadow:0 0 34px rgba(244,114,182,.12),inset 0 1px rgba(255,255,255,.05);
+            }
+            button:not(:disabled), [role="button"], .tabs button, .settings-btn, .about-btn {
+              transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease;
+            }
+            button:focus-visible, a:focus-visible, input:focus-visible {
+              outline-color:#f9a8d4 !important;
+              outline-offset:3px !important;
+            }
+            .bg-gray-900 { background-color:transparent !important; }
+            .tabs ul, .border-gray-700 { border-color:rgba(235,205,226,.12) !important; }
+            ::-webkit-scrollbar-track { background:#0b090f !important; }
+            ::-webkit-scrollbar-thumb { background:linear-gradient(#f472b6,#9d174d) !important; }
+            @media (prefers-reduced-motion: reduce) {
+              *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+            }
             #themeWord, #colors { display:none !important; }
           </style>
           """
