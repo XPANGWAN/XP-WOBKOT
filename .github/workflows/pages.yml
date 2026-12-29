@@ -255,7 +255,36 @@ jobs:
               *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
             }
             #themeWord, #colors { display:none !important; }
-          </style>
+          
+            /* XP color-only refinement: deeper black, refined rose, soft silver contrast. */
+            :root {
+              --xp-bg:#070609;--xp-surface:#100d14;--xp-surface-raised:#17111b;
+              --xp-border:rgba(255,190,220,.15);--xp-pink:#ff78b9;
+              --xp-pink-bright:#ff4fa3;--xp-pink-soft:#ffb0d3;--xp-pink-deep:#a91559;
+            }
+            html,body,.mainContainer,#initial-screen,#exploit-main-screen {
+              background-color:var(--xp-bg) !important;color:#fbf7fa !important;
+            }
+            .bg-gray-900 {background-color:var(--xp-bg) !important;}
+            .bg-gray-800,#exploit-status-panel,#payloadsSection,#choosejb-initial {
+              background:linear-gradient(145deg,#17111b,#100d14) !important;
+              border-color:var(--xp-border) !important;
+            }
+            .bg-gray-700,.bg-gray-700\\/60 {background-color:#211725 !important;}
+            #exploitRun,#updateCache {
+              background:linear-gradient(115deg,#ff4fa3,#ff8ac1) !important;
+              color:#190a13 !important;
+            }
+            .tabs button[aria-selected="true"],.fwSelected {
+              color:var(--xp-pink-soft) !important;
+              background:rgba(255,120,185,.13) !important;
+              border-color:rgba(255,120,185,.48) !important;
+            }
+            #ps-logo {fill:var(--xp-pink) !important;}
+            #ps-logo-container {border-color:rgba(255,120,185,.3) !important;}
+            [class*="text-gray-"],[class*="text-slate-"] {color:#d0c4d0 !important;}
+            ::selection {background:rgba(255,79,163,.34) !important;color:#fff !important;}
+</style>
           """
           if 'id="xp-wobkot-black-pink"' not in html:
               if "</head>" not in html:
