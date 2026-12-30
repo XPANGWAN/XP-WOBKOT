@@ -392,6 +392,28 @@ jobs:
               cache_html = cache_html.replace("</head>", cache_theme + "\\n</head>", 1)
           cache_page.write_text(cache_html, encoding="utf-8")
 
+          # PS4 firmware 11.00: use WebKitty's official low-footprint Barebone
+          # execution page to reduce the active DOM while the exploit runs.
+          # Keep the normal XPWOBKOT interface unchanged before and after execution.
+          for filename in ("jailbreak.js", "jailbreak-legacy.js"):
+              jb_path = Path("dist/includes/js") / filename
+              if not jb_path.exists():
+                  raise SystemExit(f"Expected WebKitty jailbreak entrypoint is missing: {jb_path}")
+              js = jb_path.read_text(encoding="utf-8")
+              pattern = r"(cleanUp\(\);\s*)(payloadPath\s*=\s*storage\.session\.getString\('payload_path',\s*null\);)"
+              replacement = r"""\1
+          // XPWOBKOT: lower the browser DOM footprint on PS4 11.00.
+          if (String(getPs4FwVersion()) === "11.00") {
+            user.bareboneJB = true;
+            storage.set('bareboneJB', true);
+          }
+
+          \2"""
+              js, count = re.subn(pattern, replacement, js, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not safely enable Barebone mode for PS4 11.00 in {filename}")
+              jb_path.write_text(js, encoding="utf-8")
+
           PY
       - name: Upload host
         uses: actions/upload-pages-artifact@v3
