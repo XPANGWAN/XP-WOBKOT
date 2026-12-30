@@ -29,14 +29,14 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Prepare licensed WebKitty host
         run: |
-          mkdir -p dist/xp-dashboard
-          cp -a index.html assets vendor/wobkot dist/xp-dashboard/
-          cp -a vendor/webkitty/. dist/
-          rm -f dist/CNAME
-          test ! -e dist/CNAME
+          mkdir -p dist/webkitty
+          cp -a index.html assets vendor/wobkot dist/
+          cp -a vendor/webkitty/. dist/webkitty/
+          rm -f dist/webkitty/CNAME
+          test ! -e dist/webkitty/CNAME
           python3 - <<'PY'
           from pathlib import Path
-          p = Path("dist/index.html")
+          p = Path("dist/webkitty/index.html")
           html = p.read_text(encoding="utf-8")
           # Enforce XPWOBKOT as the browser tab title even if upstream JavaScript changes it later.
           import re
@@ -66,7 +66,7 @@ jobs:
           if 'id="xp-wobkot-tab-title"' not in html:
               html = html.replace("</head>", title_guard + "\n</head>", 1)
           # Patch every runtime source that can overwrite the browser tab title.
-          js_dir = Path("dist/includes/js")
+          js_dir = Path("dist/webkitty/includes/js")
           required_title_files = ("initial.js", "language.js", "cache.js")
           for filename in required_title_files:
               js_path = js_dir / filename
@@ -365,7 +365,7 @@ jobs:
           p.write_text(html, encoding="utf-8")
 
           # The actual caching screen is a separate cache.html page, not the Update Cache button.
-          cache_page = Path("dist/cache.html")
+          cache_page = Path("dist/webkitty/cache.html")
           if not cache_page.exists():
               raise SystemExit("WebKitty cache.html is missing; refusing to publish without XP CACHE page branding.")
           cache_html = cache_page.read_text(encoding="utf-8")
@@ -396,7 +396,7 @@ jobs:
           # execution page to reduce the active DOM while the exploit runs.
           # Keep the normal XPWOBKOT interface unchanged before and after execution.
           for filename in ("jailbreak.js", "jailbreak-legacy.js"):
-              jb_path = Path("dist/includes/js") / filename
+              jb_path = Path("dist/webkitty/includes/js") / filename
               if not jb_path.exists():
                   raise SystemExit(f"Expected WebKitty jailbreak entrypoint is missing: {jb_path}")
               js = jb_path.read_text(encoding="utf-8")
@@ -415,7 +415,7 @@ jobs:
               jb_path.write_text(js, encoding="utf-8")
 
           # Preserve XP's black/pink identity on WebKitty's lightweight execution page too.
-          barebone_page = Path("dist/exploit.html")
+          barebone_page = Path("dist/webkitty/exploit.html")
           if not barebone_page.exists():
               raise SystemExit("WebKitty exploit.html is missing; refusing to publish without the XP theme.")
           barebone_html = barebone_page.read_text(encoding="utf-8")
