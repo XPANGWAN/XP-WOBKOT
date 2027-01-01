@@ -17,7 +17,7 @@ The main Pages URL opens the full WebKitty host. The XP dashboard and its diagno
 - Firmware-based offline caching, with cache manifests selected for the detected firmware.
 - Automatic jailbreak, retry and reload options, plus the barebone jailbreak experience.
 - Payload descriptions and unsupported-payload protections.
-- Multiple languages, layouts and themes; XP's published build keeps the black-and-pink visual identity.
+- Multiple languages and layouts; XP's published build keeps a fixed black-and-pink identity and does not expose upstream theme options.
 - Advanced payload visibility controls.
 - Optional local network scanning and remote payload delivery when hosted locally with [PS4-Websrv](https://github.com/ArabPixel/ps4-websrv).
 
@@ -40,16 +40,18 @@ XP WOBKOT tracks the firmware compatibility declared by the pinned WebKitty upst
 | Slopkit + Relapse | 12.50–13.52 |
 | Slopkit + Afterglow | 14.00–14.02 |
 | Slopkit + Blackpool | 14.04 |
-| Exlpo (14.05 browser-exploit path) | 14.05 |
+| FontFace + Exlpo (DCE ctx UAF) | 14.05 |
 | HEN payload loader | 5.05 and later |
 
-**14.05 status:** WebKitty now includes the `Exlpo` browser-exploit route for 14.05. The underlying WebKit font-related userland vulnerabilities are documented as working on PS4 firmware 14.05, and current WebKitty guidance includes 14.05. This is a supported WebKitty route in this build; it is separate from the older Wobkot/Afterglow and Slopkit/Blackpool chains. The upstream compatibility table still leaves the 14.05 userland/kernel pair unnamed, so XP WOBKOT does not relabel it as one of those older chains. As with any exploit host, success can vary by console state and may require another attempt; run it again after a reboot. Do not update console firmware solely to use this host.
+**14.05 status:** The latest upstream compatibility table identifies the route as **FontFace + Exlpo (DCE ctx UAF)**. Keep it distinct from Wobkot/Afterglow and Slopkit/Blackpool. This upstream classification is not a claim of independent hardware validation by XP WOBKOT; reliability may vary by console state. Do not update console firmware solely to use this host.
 
 **Important distinction:** Wobkot's own route is documented through 14.02. WebKitty's 14.04 route is Slopkit + Blackpool, not Wobkot. Consult the [upstream WebKitty compatibility notes](https://github.com/ArabPixel/WebKitty#supported-by-this-repository) for exact chain limitations.
 
 ## Upstream synchronization
 
-The vendored WebKitty submodule is pinned to commit `191e89994121edba74a747f7ba8bc31ded2e1ec4` (2026-12-29), six upstream commits beyond the previous XP pin. The sync adds the latest upstream theme assets, Italian language support, an internet-connection status indicator, refreshed firmware cache manifests (including Polish and Slovak resources), and symlink support plus refreshed Linux loader payloads. XP's deployment overrides continue to preserve the existing black-and-pink XPWOBKOT identity and layout.
+The vendored WebKitty submodule is updated to commit `dca53fd56be9fee76b3596b84f8184c4526b0ca9` (2026-12-31), three upstream commits beyond the previous XP pin. This sync restores French language resources, updates PS4 Debug NG to 1.3.5, adds VAF Install Slop and app-update block/unblock payloads, forces Bad Hoist into Barebone mode, increases Wobkot getter spray, adds a userland-failure guard and PS4-Kstuff, and adjusts payload loading. Upstream theme changes are deliberately not integrated into XP's interface: the existing black-and-pink design remains fixed and the theme selector stays disabled.
+
+**Payload/cache note:** upstream removes the permanent-UART payload from offline cache manifests; the payload catalog entry remains and is marked as requiring internet. PS4-Kstuff requires an active payload server and internet access.
 
 The original Wobkot source remains preserved under `vendor/wobkot/`; its standalone XP dashboard diagnostics are not a substitute for WebKitty's firmware-specific routing.
 
